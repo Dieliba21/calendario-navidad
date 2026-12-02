@@ -4,237 +4,356 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nuestra Casita de Adviento 🎄💖</title>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Quicksand:wght@500;700&family=Sacramento&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-top: #ffe6f0;
-      --bg-bottom: #fff5f8;
-      --roof: #d95b83;
-      --roof-border: #fffafc;
-      --wall: #ffc2d6;
-      --wall-dark: #f7a3be;
-      --door-closed: #ff8fb3;
-      --door-border: #fff0f5;
+      --sky-top: #262138;
+      --sky-bottom: #383050;
+      --house-pink: #f47aa6;
+      --house-brick: #e46392;
+      --roof-white: #ffffff;
+      --wood-brown: #6e4433;
+      --wood-dark: #4f2f22;
+      --win-yellow: #ffe28a;
+      --win-green: #2c8c5e;
+      --win-blue: #9ad8f5;
+      --win-cream: #fff3d6;
       --gold: #f6c453;
-      --text: #6b2d45;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Quicksand', sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      color: var(--text);
+      background: radial-gradient(circle at 50% 35%, var(--sky-bottom) 0%, var(--sky-top) 75%);
+      color: #fff;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 12px 50px;
+      padding: 18px 10px 55px;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Copos de nieve */
-    .snow {
+    /* Copos de nieve redondos suaves como en la ilustración */
+    .snow-dot {
       position: fixed;
-      top: -10px;
-      color: #ffffff;
-      user-select: none;
+      top: -15px;
+      background: #ffffff;
+      border-radius: 50%;
       pointer-events: none;
-      animation: fall linear infinite;
+      animation: snowfall linear infinite;
       z-index: 1;
-      text-shadow: 0 0 6px rgba(217, 91, 131, 0.35);
+      opacity: 0.9;
     }
 
-    @keyframes fall {
-      to { transform: translateY(105vh) rotate(360deg); }
+    @keyframes snowfall {
+      to { transform: translateY(105vh) translateX(18px); }
     }
 
     header {
       text-align: center;
-      margin-bottom: 18px;
-      z-index: 2;
+      margin-bottom: 14px;
+      z-index: 5;
     }
 
     header h1 {
       font-family: 'Sacramento', cursive;
-      font-size: clamp(2.6rem, 6vw, 4rem);
-      color: #c93b6b;
-      line-height: 1.1;
-      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      color: #ffd1e3;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+      line-height: 1.05;
     }
 
     header p {
-      font-size: 0.98rem;
-      margin-top: 6px;
-      color: #8a3c58;
+      font-size: 0.95rem;
+      color: #f7c6d9;
       font-weight: 700;
-    }
-
-    /* Casita navideña */
-    .house-wrapper {
-      width: 100%;
-      max-width: 780px;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .roof {
-      width: 104%;
-      height: 145px;
-      background: linear-gradient(180deg, #e56b92 0%, var(--roof) 100%);
-      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 14px;
-      filter: drop-shadow(0 8px 14px rgba(180, 60, 100, 0.22));
-    }
-
-    .roof::after {
-      content: "✨ 24 Días Contigo ✨";
-      background: #fff8fb;
-      color: #c93b6b;
-      padding: 5px 18px;
-      border-radius: 20px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      border: 2px dashed #f28cb0;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    }
-
-    .lights {
-      width: 100%;
-      display: flex;
-      justify-content: space-around;
-      padding: 6px 12px;
-      background: var(--wall-dark);
-      border-left: 6px solid #fffafc;
-      border-right: 6px solid #fffafc;
-    }
-
-    .bulb {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      animation: glow 1.6s infinite alternate;
-    }
-    .bulb:nth-child(odd) { background: #fff3b0; box-shadow: 0 0 10px #ffd166; }
-    .bulb:nth-child(even) { background: #ff5d8f; box-shadow: 0 0 10px #ff5d8f; animation-delay: 0.8s; }
-
-    @keyframes glow {
-      from { opacity: 0.45; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1.15); }
-    }
-
-    .house-body {
-      width: 100%;
-      background: linear-gradient(180deg, var(--wall) 0%, #ffd6e4 100%);
-      border: 6px solid #fffafc;
-      border-top: none;
-      border-radius: 0 0 24px 24px;
-      padding: 22px 18px 28px;
-      box-shadow: 0 18px 35px rgba(185, 70, 110, 0.18);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .roof { height: 110px; }
-    }
-
-    /* Ventanitas */
-    .door {
-      aspect-ratio: 1 / 1.12;
-      background: linear-gradient(145deg, #ff99ba, var(--door-closed));
-      border: 3px solid var(--door-border);
-      border-radius: 16px 16px 8px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 6px 14px rgba(173, 56, 96, 0.18);
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    .door:hover {
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 10px 20px rgba(173, 56, 96, 0.28);
-    }
-
-    .door .num {
-      font-size: 1.65rem;
-      text-shadow: 0 2px 4px rgba(145, 35, 75, 0.3);
-    }
-
-    .door .icon {
-      font-size: 0.9rem;
       margin-top: 4px;
     }
 
-    .door.opened {
-      background: #fff5f8;
-      color: #c93b6b;
-      border-color: #f48fb1;
+    /* Escena de la casita ilustrada */
+    .scene {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      z-index: 4;
+      margin-top: 6px;
     }
 
-    .door.locked {
-      opacity: 0.82;
-      background: linear-gradient(145deg, #f3a6bf, #e58aa8);
+    /* Tejado nevado con volutas SVG */
+    .roof-svg {
+      width: 100%;
+      display: block;
+      margin-bottom: -2px;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.28));
     }
 
-    .door.day24 {
-      background: linear-gradient(145deg, #ffd166, #f6aa1c);
-      border-color: #fff9e6;
-      color: #7a2e00;
+    /* Fachada principal */
+    .facade-wrap {
+      position: relative;
+      width: 82%;
+      margin: 0 auto;
+    }
+
+    .facade {
+      background: var(--house-pink);
+      padding: 14px 16px 0;
+      border-radius: 0 0 8px 8px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      /* Patrón sutil de ladrillos */
+      background-image:
+        linear-gradient(90deg, transparent 78%, var(--house-brick) 78%, var(--house-brick) 86%, transparent 86%),
+        linear-gradient(90deg, transparent 15%, var(--house-brick) 15%, var(--house-brick) 23%, transparent 23%),
+        linear-gradient(90deg, transparent 48%, var(--house-brick) 48%, var(--house-brick) 56%, transparent 56%);
+      background-size: 180px 95px;
+      background-position: 10px 15px, 60px 55px, 30px 85px;
+    }
+
+    /* Cuadrícula arquitectónica exacta de 6 columnas x 7 filas */
+    .house-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: minmax(52px, 11vw);
+      gap: 10px;
+      position: relative;
+      z-index: 3;
+    }
+
+    @media (min-width: 680px) {
+      .house-grid {
+        grid-auto-rows: 74px;
+        gap: 12px;
+      }
+    }
+
+    /* Estilo base de cada ventana/puerta */
+    .win {
+      position: relative;
+      border: 3.5px solid #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06), 0 4px 10px rgba(130, 35, 70, 0.22);
+      perspective: 700px;
+      background: var(--win-yellow);
+    }
+
+    .win:hover {
+      transform: scale(1.045);
+      z-index: 10;
+      box-shadow: 0 8px 20px rgba(255, 226, 138, 0.45);
+    }
+
+    /* Formas especiales de ventanas */
+    .arch {
+      border-radius: 50% 50% 4px 4px / 38% 38% 4px 4px;
+    }
+    .arch-tall {
+      border-radius: 50% 50% 4px 4px / 24% 24% 4px 4px;
+    }
+
+    /* Colores interiores según la ilustración */
+    .bg-blue   { background: var(--win-blue); }
+    .bg-yellow { background: var(--win-yellow); }
+    .bg-green  { background: var(--win-green); }
+    .bg-cream  { background: var(--win-cream); }
+    .bg-door   {
+      background: var(--wood-brown);
+      border-width: 4px;
+      border-bottom: none;
+      border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+    }
+
+    /* Postigos laterales de madera (días 7, 17, 19, 20) */
+    .shutters {
+      box-shadow:
+        -6px 0 0 0 var(--wood-brown),
+        6px 0 0 0 var(--wood-brown),
+        0 4px 10px rgba(130, 35, 70, 0.22);
+    }
+
+    /* Contenido ilustrado interior */
+    .art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 4px;
+      user-select: none;
+    }
+
+    /* Número estilizado como en la ilustración */
+    .day-num {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 2.5vw, 1.35rem);
+      line-height: 1;
+      z-index: 2;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.45);
+    }
+
+    .num-purple { color: #9c88d9; }
+    .num-white  { color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+    .num-coral  { color: #f06e82; }
+    .num-green  { color: #2b8a5c; }
+    .num-gold   { color: #f6c453; text-shadow: 0 2px 4px rgba(0,0,0,0.45); font-size: clamp(1.2rem, 3vw, 1.65rem); }
+
+    /* Posiciones de esquina para números */
+    .tl { position: absolute; top: 5px; left: 7px; }
+    .tr { position: absolute; top: 5px; right: 7px; }
+    .br { position: absolute; bottom: 5px; right: 7px; }
+    .tc { position: absolute; top: 7px; left: 50%; transform: translateX(-50%); }
+
+    .emoji-art {
+      font-size: clamp(1.3rem, 3.6vw, 2.1rem);
+      line-height: 1;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
+    }
+
+    /* Efecto de puerta abierta */
+    .win.opened::after {
+      content: "💖";
+      position: absolute;
+      bottom: 4px;
+      left: 5px;
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.88);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      z-index: 4;
+    }
+
+    .win.locked {
+      filter: brightness(0.94);
+    }
+
+    /* Ubicación exacta en la cuadrícula (1 al 25) */
+    .d2  { grid-column: 1 / 3; grid-row: 1; }
+    .d3  { grid-column: 3 / 4; grid-row: 1; }
+    .d4  { grid-column: 4 / 5; grid-row: 1 / 3; }
+    .d5  { grid-column: 5 / 7; grid-row: 1; }
+
+    .d6  { grid-column: 1 / 2; grid-row: 2; }
+    .d7  { grid-column: 2 / 3; grid-row: 2; }
+    .d8  { grid-column: 3 / 4; grid-row: 2; }
+    .d9  { grid-column: 5 / 6; grid-row: 2; }
+    .d10 { grid-column: 6 / 7; grid-row: 2 / 4; }
+
+    .d11 { grid-column: 1 / 2; grid-row: 3; }
+    .d12 { grid-column: 2 / 4; grid-row: 3 / 5; }
+    .d13 { grid-column: 4 / 6; grid-row: 3; }
+
+    .d14 { grid-column: 1 / 2; grid-row: 4; }
+    .d17 { grid-column: 4 / 5; grid-row: 4; }
+    .d18 { grid-column: 5 / 6; grid-row: 4; }
+    .d19 { grid-column: 6 / 7; grid-row: 4; }
+
+    .d15 { grid-column: 1 / 2; grid-row: 5 / 7; }
+    .d16 { grid-column: 2 / 4; grid-row: 5; }
+    .d22 { grid-column: 3 / 4; grid-row: 6 / 8; }
+    .d23 { grid-column: 4 / 5; grid-row: 5 / 7; }
+    .d24 { grid-column: 4 / 5; grid-row: 7; }
+    .d25 { grid-column: 5 / 7; grid-row: 5 / 8; }
+
+    .d20 { grid-column: 2 / 3; grid-row: 6 / 8; }
+    .d21 { grid-column: 2 / 3; grid-row: 6 / 8; } /* Ajustado abajo */
+
+    /* Ajuste fino filas 5-7 para que encajen 15, 16, 20, 21, 22, 23, 24 y puerta 25 */
+    .d15 { grid-column: 1 / 2; grid-row: 5 / 7; }
+    .d16 { grid-column: 2 / 4; grid-row: 5; }
+    .d20 { grid-column: 1 / 2; grid-row: 7; }
+    .d21 { grid-column: 2 / 3; grid-row: 6 / 8; }
+    .d22 { grid-column: 3 / 4; grid-row: 6 / 8; }
+    .d23 { grid-column: 4 / 5; grid-row: 5 / 7; }
+    .d24 { grid-column: 4 / 5; grid-row: 7; }
+    .d25 { grid-column: 5 / 7; grid-row: 5 / 8; }
+
+    /* Ventana 1 flotando en el centro del ático */
+    .attic-win {
+      position: absolute;
+      top: 17%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15%;
+      aspect-ratio: 1 / 1.15;
+      z-index: 6;
+    }
+
+    /* Pinos nevados decorativos a los lados */
+    .trees-left, .trees-right {
+      position: absolute;
+      bottom: -6px;
+      width: 24%;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .trees-left { left: -2%; }
+    .trees-right { right: -2%; transform: scaleX(-1); }
+
+    /* Nieve en el suelo */
+    .snow-ground {
+      width: 104%;
+      height: 26px;
+      background: #ffffff;
+      border-radius: 50% 50% 16px 16px / 100% 100% 12px 12px;
+      margin-left: -2%;
+      margin-top: -6px;
+      position: relative;
+      z-index: 6;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
 
     /* Controles inferiores */
     .controls {
-      margin-top: 24px;
+      margin-top: 22px;
+      z-index: 6;
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-      z-index: 2;
     }
 
     .btn-preview {
-      background: rgba(255, 255, 255, 0.85);
-      border: 2px solid #f28cb0;
-      color: #b53360;
-      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid #ffd1e3;
+      color: #ffd1e3;
+      padding: 9px 18px;
       border-radius: 999px;
       font-family: inherit;
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: 0.2s;
+      backdrop-filter: blur(4px);
+      transition: 0.25s;
     }
 
     .btn-preview:hover {
-      background: #c93b6b;
+      background: #f47aa6;
+      border-color: #fff;
       color: #fff;
     }
 
-    /* Ventana emergente (Modal Polaroid) */
+    /* Modal Polaroid */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(90, 25, 50, 0.6);
-      backdrop-filter: blur(4px);
+      background: rgba(25, 18, 40, 0.72);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -246,19 +365,20 @@
 
     .polaroid {
       background: #ffffff;
-      border-radius: 18px;
+      border-radius: 20px;
       max-width: 420px;
       width: 100%;
-      padding: 18px 18px 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+      padding: 20px 20px 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
       text-align: center;
       position: relative;
-      animation: pop 0.3s ease;
-      border: 4px solid #ffe0eb;
+      animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 5px solid #ffd6e6;
+      color: #5c283c;
     }
 
     @keyframes pop {
-      from { transform: scale(0.85); opacity: 0; }
+      from { transform: scale(0.82); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
@@ -268,48 +388,50 @@
       right: 12px;
       background: #ffe6ef;
       border: none;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       font-size: 1.1rem;
-      color: #c93b6b;
+      color: #d94c7e;
       cursor: pointer;
       font-weight: 700;
     }
 
     .polaroid img {
       width: 100%;
-      max-height: 280px;
+      max-height: 290px;
       object-fit: cover;
-      border-radius: 12px;
-      margin: 10px 0 14px;
-      border: 2px solid #ffd1e1;
+      border-radius: 14px;
+      margin: 12px 0 14px;
+      border: 3px solid #ffe0ec;
       display: none;
     }
 
     .polaroid h2 {
-      color: #c93b6b;
-      font-size: 1.3rem;
+      color: #d94c7e;
+      font-size: 1.32rem;
       margin-top: 6px;
     }
 
     .polaroid p {
       color: #5c283c;
       font-size: 1rem;
-      line-height: 1.5;
+      line-height: 1.55;
       margin-top: 10px;
     }
 
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
-      background: #c93b6b;
+      bottom: 24px;
+      background: #f47aa6;
       color: #fff;
-      padding: 10px 20px;
+      padding: 11px 22px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.9rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      border: 2px solid #fff;
       opacity: 0;
       transform: translateY(15px);
       transition: 0.3s;
@@ -324,26 +446,252 @@
 
   <header>
     <h1>Nuestra Casita de Adviento</h1>
-    <p>Abre una ventanita cada día de diciembre 💕</p>
+    <p>Abre una ventanita cada día hasta Navidad ✨</p>
   </header>
 
-  <div class="house-wrapper">
-    <div class="roof"></div>
-    <div class="lights" id="lights"></div>
-    <div class="house-body">
-      <div class="grid" id="grid"></div>
+  <div class="scene">
+    <!-- Tejado nevado ilustrado con volutas -->
+    <svg class="roof-svg" viewBox="0 0 680 235" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Triángulo rosa del ático -->
+      <polygon points="340,26 78,235 602,235" fill="#f47aa6"/>
+      <!-- Ladrillos decorativos en el ático -->
+      <rect x="372" y="102" width="22" height="10" rx="2" fill="#e46392"/>
+      <rect x="355" y="116" width="22" height="10" rx="2" fill="#e46392"/>
+      <rect x="445" y="176" width="24" height="10" rx="2" fill="#e46392"/>
+      <rect x="425" y="190" width="24" height="10" rx="2" fill="#e46392"/>
+      <!-- Nieve gruesa del tejado -->
+      <path d="M340 4 L42 208 C35 213 38 223 47 223 L145 223 L340 62 L535 223 L633 223 C642 223 645 213 638 208 L340 4 Z" fill="#ffffff"/>
+      <!-- Volutas blancas izquierda y derecha -->
+      <path d="M145 223 C145 196 176 196 176 218 C176 232 158 232 158 220" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+      <path d="M535 223 C535 196 504 196 504 218 C504 232 522 232 522 220" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Ventana 1 en el ático -->
+    <div class="win arch bg-yellow attic-win" data-day="1" id="win-1">
+      <div class="art">
+        <span class="day-num num-purple tc">1</span>
+        <span class="emoji-art" style="margin-top:16px;">🍒🍃</span>
+      </div>
     </div>
+
+    <!-- Fachada con todas las ventanas del 2 al 25 -->
+    <div class="facade-wrap">
+      <div class="facade">
+        <div class="house-grid">
+
+          <!-- Fila 1 -->
+          <div class="win bg-blue d2" data-day="2" id="win-2">
+            <div class="art">
+              <span class="day-num num-purple tl">2</span>
+              <span class="emoji-art">❄️ ❄️</span>
+            </div>
+          </div>
+
+          <div class="win bg-cream d3" data-day="3" id="win-3">
+            <div class="art">
+              <span class="day-num num-gold tl">3</span>
+              <span class="emoji-art">🌲🏡🌲</span>
+            </div>
+          </div>
+
+          <div class="win arch-tall bg-green d4" data-day="4" id="win-4">
+            <div class="art">
+              <span class="day-num num-gold tc">4</span>
+              <span class="emoji-art" style="margin-top:18px; font-size:2.4rem;">⛄</span>
+            </div>
+          </div>
+
+          <div class="win bg-yellow d5" data-day="5" id="win-5">
+            <div class="art">
+              <span class="emoji-art">🚩🚩🚩</span>
+              <span class="day-num num-purple br">5</span>
+            </div>
+          </div>
+
+          <!-- Fila 2 -->
+          <div class="win bg-green d6" data-day="6" id="win-6">
+            <div class="art">
+              <span class="day-num num-white tl">6</span>
+              <span class="emoji-art">🦉</span>
+            </div>
+          </div>
+
+          <div class="win bg-yellow shutters d7" data-day="7" id="win-7">
+            <div class="art">
+              <span class="day-num num-green tl">7</span>
+              <span class="emoji-art">☕</span>
+            </div>
+          </div>
+
+          <div class="win bg-cream d8" data-day="8" id="win-8">
+            <div class="art">
+              <span style="font-family:'Fredoka'; font-size:0.72rem; color:#d95b83; font-weight:700; line-height:1.05;">HO<br>HO<br>HO</span>
+              <span class="day-num num-purple" style="position:absolute; bottom:4px; left:6px;">8</span>
+            </div>
+          </div>
+
+          <div class="win bg-blue d9" data-day="9" id="win-9">
+            <div class="art">
+              <span class="day-num num-purple tl">9</span>
+              <span class="emoji-art">🌿</span>
+            </div>
+          </div>
+
+          <div class="win arch-tall bg-yellow d10" data-day="10" id="win-10">
+            <div class="art">
+              <span class="day-num num-coral tc">10</span>
+              <span class="emoji-art" style="margin-top:18px; font-size:2.2rem;">🏠</span>
+            </div>
+          </div>
+
+          <!-- Fila 3 -->
+          <div class="win bg-yellow d11" data-day="11" id="win-11">
+            <div class="art">
+              <span class="day-num num-purple tl">11</span>
+              <span class="emoji-art">🌿</span>
+            </div>
+          </div>
+
+          <div class="win arch-tall bg-green d12" data-day="12" id="win-12">
+            <div class="art">
+              <span class="day-num num-white tc">12</span>
+              <span class="emoji-art" style="margin-top:18px; font-size:2.4rem;">🎁🎁</span>
+            </div>
+          </div>
+
+          <div class="win bg-yellow d13" data-day="13" id="win-13">
+            <div class="art">
+              <span class="emoji-art">💡✨💡✨💡</span>
+              <span class="day-num num-coral" style="position:absolute; bottom:4px; left:7px;">13</span>
+            </div>
+          </div>
+
+          <!-- Fila 4 -->
+          <div class="win bg-yellow d14" data-day="14" id="win-14">
+            <div class="art">
+              <span class="day-num num-green tl">14</span>
+              <span class="emoji-art">🕯️</span>
+            </div>
+          </div>
+
+          <div class="win bg-yellow shutters d17" data-day="17" id="win-17">
+            <div class="art">
+              <span class="day-num num-green tl">17</span>
+              <span class="emoji-art">🐦</span>
+            </div>
+          </div>
+
+          <div class="win bg-blue d18" data-day="18" id="win-18">
+            <div class="art">
+              <span class="emoji-art">🍬</span>
+              <span class="day-num num-purple" style="position:absolute; bottom:4px; left:6px;">18</span>
+            </div>
+          </div>
+
+          <div class="win bg-cream shutters d19" data-day="19" id="win-19">
+            <div class="art">
+              <span class="day-num num-green tl">19</span>
+              <span class="emoji-art">🧶</span>
+            </div>
+          </div>
+
+          <!-- Filas 5, 6 y 7 -->
+          <div class="win bg-yellow d15" data-day="15" id="win-15">
+            <div class="art">
+              <span class="day-num num-green">15</span>
+              <span class="emoji-art" style="margin-top:10px;">🎁</span>
+            </div>
+          </div>
+
+          <div class="win bg-yellow d16" data-day="16" id="win-16">
+            <div class="art">
+              <span class="day-num num-green tl">16</span>
+              <span class="emoji-art">🧁</span>
+            </div>
+          </div>
+
+          <div class="win bg-yellow shutters d20" data-day="20" id="win-20">
+            <div class="art">
+              <span class="day-num num-coral tl">20</span>
+              <span class="emoji-art">🍪</span>
+            </div>
+          </div>
+
+          <div class="win bg-green d21" data-day="21" id="win-21">
+            <div class="art">
+              <span class="day-num num-white tl">21</span>
+              <span class="emoji-art" style="margin-top:12px;">🧦</span>
+            </div>
+          </div>
+
+          <div class="win arch-tall bg-blue d22" data-day="22" id="win-22">
+            <div class="art">
+              <span class="day-num num-purple tc">22</span>
+              <span class="emoji-art" style="margin-top:20px; font-size:2.5rem;">🎄</span>
+            </div>
+          </div>
+
+          <div class="win bg-yellow d23" data-day="23" id="win-23">
+            <div class="art">
+              <span class="day-num num-coral">23</span>
+              <span class="emoji-art" style="margin-top:8px;">🚚🌲</span>
+            </div>
+          </div>
+
+          <div class="win bg-green d24" data-day="24" id="win-24">
+            <div class="art">
+              <span class="day-num num-white tl">24</span>
+              <span class="emoji-art">🍊</span>
+            </div>
+          </div>
+
+          <!-- Gran puerta principal Día 25 con corona navideña -->
+          <div class="win bg-door d25" data-day="25" id="win-25">
+            <div class="art">
+              <div style="width:74px; height:74px; border-radius:50%; border:12px solid #2b8a5c; display:flex; align-items:center; justify-content:center; position:relative; box-shadow:0 4px 10px rgba(0,0,0,0.25);">
+                <span style="position:absolute; top:-16px; font-size:1.3rem;">🎀</span>
+                <span class="day-num num-gold">25</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Suelo nevado -->
+      <div class="snow-ground"></div>
+    </div>
+
+    <!-- Pinos nevados laterales SVG -->
+    <svg class="trees-left" viewBox="0 0 180 200" fill="none">
+      <polygon points="55,20 10,120 100,120" fill="#1e6344"/>
+      <polygon points="55,65 5,185 105,185" fill="#257a54"/>
+      <path d="M35 66 Q55 76 75 66 L55 20 Z" fill="#ffffff"/>
+      <polygon points="120,55 80,145 160,145" fill="#2c8c5e"/>
+      <polygon points="120,95 75,192 165,192" fill="#329c69"/>
+      <path d="M102 95 Q120 104 138 95 L120 55 Z" fill="#ffffff"/>
+    </svg>
+
+    <svg class="trees-right" viewBox="0 0 180 200" fill="none">
+      <polygon points="55,20 10,120 100,120" fill="#1e6344"/>
+      <polygon points="55,65 5,185 105,185" fill="#257a54"/>
+      <path d="M35 66 Q55 76 75 66 L55 20 Z" fill="#ffffff"/>
+      <polygon points="120,55 80,145 160,145" fill="#2c8c5e"/>
+      <polygon points="120,95 75,192 165,192" fill="#329c69"/>
+      <path d="M102 95 Q120 104 138 95 L120 55 Z" fill="#ffffff"/>
+    </svg>
   </div>
 
   <div class="controls">
     <button class="btn-preview" id="togglePreview">🔓 Modo Vista Previa: Desbloquear todos los días</button>
   </div>
 
+  <!-- Modal Polaroid -->
   <div class="modal-backdrop" id="modal">
     <div class="polaroid">
       <button class="close-btn" id="closeModal">✕</button>
       <h2 id="modalTitle">Día 1</h2>
-      <img id="modalImg" src="" alt="Recuerdo navideño" />
+      <img id="modalImg" src="" alt="Recuerdo juntos" />
       <p id="modalMsg"></p>
     </div>
   </div>
@@ -352,37 +700,36 @@
 
   <script>
     // =========================================================
-    // PERSONALIZA AQUÍ TUS 24 MENSAJES Y LAS RUTAS DE TUS FOTOS
+    // PERSONALIZA AQUÍ TUS 25 MENSAJES Y LAS FOTOS (Dia1.jpg ... Dia25.jpg)
     // =========================================================
     const SORPRESAS = {
-      1:  { titulo: "Día 1: Comienza nuestra cuenta regresiva ✨", mensaje: "Cada día de diciembre es una excusa más para recordarte cuánto te amo. ¡Feliz inicio de mes, mi amor!", foto: "fotos/dia1.jpg" },
-      2:  { titulo: "Día 2: Mi lugar favorito 💕", mensaje: "No importa dónde estemos, si estoy contigo ya me siento en casa.", foto: "fotos/dia2.jpg" },
-      3:  { titulo: "Día 3: Tu sonrisa 🌹", mensaje: "Tu sonrisa sigue siendo mi cosa favorita en todo el mundo.", foto: "fotos/dia3.jpg" },
-      4:  { titulo: "Día 4: Vale por un abrazo largo 🤗", mensaje: "Hoy este cupón es canjeable por un abrazo gigante y todos los besos que quieras.", foto: "" },
-      5:  { titulo: "Día 5: Nuestros recuerdos 📸", mensaje: "Gracias por llenar mi vida de momentos tan bonitos como los que guardo contigo.", foto: "" },
-      6:  { titulo: "Día 6: Contigo todo es mejor ☕", mensaje: "Hasta los días más simples se vuelven especiales cuando los comparto a tu lado.", foto: "" },
-      7:  { titulo: "Día 7: Primera semana juntos en diciembre 🎄", mensaje: "Ya van 7 días y cada vez falta menos para celebrar la Navidad juntos.", foto: "" },
-      8:  { titulo: "Día 8: Lo que admiro de ti ✨", mensaje: "Admiro tu forma de ser, tu corazón tan noble y la luz que llevas a donde vas.", foto: "" },
-      9:  { titulo: "Día 9: Vale por un antojo dulce 🍫", mensaje: "Hoy te invito tu postre o dulce favorito. ¡Solo dime cuál quieres!", foto: "" },
-      10: { titulo: "Día 10: Mitad de camino 💖", mensaje: "Diez días abriendo ventanitas y toda una vida por seguir escribiendo juntos.", foto: "" },
-      11: { titulo: "Día 11: Pensando en ti 🌙", mensaje: "Siempre eres mi primer pensamiento al despertar y el último antes de dormir.", foto: "" },
-      12: { titulo: "Día 12: Mi mejor regalo 🎁", mensaje: "El mejor regalo de esta Navidad ya lo tengo desde el día en que llegaste a mi vida.", foto: "" },
-      13: { titulo: "Día 13: Noche de peli juntos 🎬", mensaje: "Vale por una noche de películas navideñas abrazaditos.", foto: "" },
-      14: { titulo: "Día 14: Gracias por existir 🥰", mensaje: "Gracias por apoyarme, por reír conmigo y por hacerme tan feliz.", foto: "" },
-      15: { titulo: "Día 15: Brillas más que las luces 🌟", mensaje: "Ni todas las luces de diciembre brillan tanto como tus ojos.", foto: "" },
-      16: { titulo: "Día 16: Mi equipo favorito 💑", mensaje: "Tú y yo siempre somos el mejor equipo.", foto: "" },
-      17: { titulo: "Día 17: Un deseo de Navidad 🌠", mensaje: "Mi único deseo para el próximo año es seguir sumando aventuras contigo.", foto: "" },
-      18: { titulo: "Día 18: Cita sorpresa 🍽️", mensaje: "Prepárate pronto porque te debo una salida especial solo para nosotros dos.", foto: "" },
-      19: { titulo: "Día 19: Eres mi paz 🌸", mensaje: "En medio de cualquier día agitado, escucharte o verte me devuelve la calma.", foto: "" },
-      20: { titulo: "Día 20: ¡Ya casi es Navidad! 🎅", mensaje: "Solo quedan 4 días... y mi corazón sigue latiendo por ti como el primer día.", foto: "" },
-      21: { titulo: "Día 21: Nuestro rincón mágico ❄️", mensaje: "Ojalá pudiera congelar cada instante feliz que paso a tu lado.", foto: "" },
-      22: { titulo: "Día 22: Te elijo hoy y siempre 💍", mensaje: "Si volviera a empezar, te volvería a elegir mil veces más.", foto: "" },
-      23: { titulo: "Día 23: Víspera de Nochebuena ✨", mensaje: "Mañana es Nochebuena, pero celebrar la vida contigo es fiesta todo el año.", foto: "" },
-      24: { titulo: "Día 24: ¡Feliz Navidad, mi amor! 🎄❤️", mensaje: "Llegamos al día 24. Gracias por ser mi hogar, mi alegría y mi amor. ¡Feliz Navidad!", foto: "" }
+      1:  { titulo: "Día 1: Comienza nuestra magia ✨", mensaje: "Cada día de diciembre es una excusa más para recordarte cuánto te amo. ¡Feliz inicio de mes, mi amor!", foto: "Dia1.jpg" },
+      2:  { titulo: "Día 2: Mi lugar favorito 💕", mensaje: "No importa dónde estemos, si estoy contigo ya me siento en casa.", foto: "Dia2.jpg" },
+      3:  { titulo: "Día 3: Tu sonrisa 🌹", mensaje: "Tu sonrisa sigue siendo mi cosa favorita en todo el mundo.", foto: "Dia3.jpg" },
+      4:  { titulo: "Día 4: Vale por un abrazo largo 🤗", mensaje: "Hoy este cupón es canjeable por un abrazo gigante y todos los besos que quieras.", foto: "Dia4.jpg" },
+      5:  { titulo: "Día 5: Nuestros recuerdos 📸", mensaje: "Gracias por llenar mi vida de momentos tan bonitos como los que guardo contigo.", foto: "Dia5.jpg" },
+      6:  { titulo: "Día 6: Contigo todo es mejor ☕", mensaje: "Hasta los días más simples se vuelven especiales cuando los comparto a tu lado.", foto: "Dia6.jpg" },
+      7:  { titulo: "Día 7: Primera semana de diciembre 🎄", mensaje: "Ya van 7 días y cada vez falta menos para celebrar la Navidad juntos.", foto: "Dia7.jpg" },
+      8:  { titulo: "Día 8: Lo que admiro de ti ✨", mensaje: "Admiro tu forma de ser, tu corazón tan noble y la luz que llevas a donde vas.", foto: "Dia8.jpg" },
+      9:  { titulo: "Día 9: Vale por un antojo dulce 🍫", mensaje: "Hoy te invito tu postre o dulce favorito. ¡Solo dime cuál quieres!", foto: "Dia9.jpg" },
+      10: { titulo: "Día 10: Diez días juntos 💖", mensaje: "Diez días abriendo ventanitas y toda una vida por seguir escribiendo juntos.", foto: "Dia10.jpg" },
+      11: { titulo: "Día 11: Pensando en ti 🌙", mensaje: "Siempre eres mi primer pensamiento al despertar y el último antes de dormir.", foto: "Dia11.jpg" },
+      12: { titulo: "Día 12: Mi mejor regalo 🎁", mensaje: "El mejor regalo de esta Navidad ya lo tengo desde el día en que llegaste a mi vida.", foto: "Dia12.jpg" },
+      13: { titulo: "Día 13: Noche de peli juntos 🎬", mensaje: "Vale por una noche de películas navideñas abrazaditos.", foto: "Dia13.jpg" },
+      14: { titulo: "Día 14: Gracias por existir 🥰", mensaje: "Gracias por apoyarme, por reír conmigo y por hacerme tan feliz.", foto: "Dia14.jpg" },
+      15: { titulo: "Día 15: Brillas más que las luces 🌟", mensaje: "Ni todas las luces de diciembre brillan tanto como tus ojos.", foto: "Dia15.jpg" },
+      16: { titulo: "Día 16: Mi equipo favorito 💑", mensaje: "Tú y yo siempre somos el mejor equipo.", foto: "Dia16.jpg" },
+      17: { titulo: "Día 17: Un deseo de Navidad 🌠", mensaje: "Mi único deseo para el próximo año es seguir sumando aventuras contigo.", foto: "Dia17.jpg" },
+      18: { titulo: "Día 18: Cita sorpresa 🍽️", mensaje: "Prepárate pronto porque te debo una salida especial solo para nosotros dos.", foto: "Dia18.jpg" },
+      19: { titulo: "Día 19: Eres mi paz 🌸", mensaje: "En medio de cualquier día agitado, escucharte o verte me devuelve la calma.", foto: "Dia19.jpg" },
+      20: { titulo: "Día 20: ¡Ya casi es Navidad! 🎅", mensaje: "Solo quedan unos días... y mi corazón sigue latiendo por ti como el primer día.", foto: "Dia20.jpg" },
+      21: { titulo: "Día 21: Nuestro rincón mágico ❄️", mensaje: "Ojalá pudiera congelar cada instante feliz que paso a tu lado.", foto: "Dia21.jpg" },
+      22: { titulo: "Día 22: Te elijo hoy y siempre 💍", mensaje: "Si volviera a empezar, te volvería a elegir mil veces más.", foto: "Dia22.jpg" },
+      23: { titulo: "Día 23: Víspera de Nochebuena ✨", mensaje: "Mañana es Nochebuena, pero celebrar la vida contigo es fiesta todo el año.", foto: "Dia23.jpg" },
+      24: { titulo: "Día 24: ¡Nochebuena contigo! 🕯️❤️", mensaje: "Gracias por ser mi hogar, mi alegría y mi amor en esta Nochebuena.", foto: "Dia24.jpg" },
+      25: { titulo: "Día 25: ¡Feliz Navidad, mi amor! 🎄❤️", mensaje: "Abrimos la puerta grande de nuestra casita. ¡Feliz Navidad! Te amo con todo mi corazón.", foto: "Dia25.jpg" }
     };
 
-    const grid = document.getElementById("grid");
-    const lights = document.getElementById("lights");
     const modal = document.getElementById("modal");
     const modalTitle = document.getElementById("modalTitle");
     const modalImg = document.getElementById("modalImg");
@@ -391,25 +738,19 @@
     const togglePreviewBtn = document.getElementById("togglePreview");
 
     let previewMode = false;
-    let openedDays = JSON.parse(localStorage.getItem("adviento_abiertos") || "[]");
+    let openedDays = JSON.parse(localStorage.getItem("adviento_casa_v2") || "[]");
 
-    // Luces superiores
-    for (let i = 0; i < 18; i++) {
-      const b = document.createElement("span");
-      b.className = "bulb";
-      lights.appendChild(b);
-    }
-
-    // Nieve animada
-    for (let i = 0; i < 22; i++) {
-      const s = document.createElement("div");
-      s.className = "snow";
-      s.textContent = "❄";
-      s.style.left = Math.random() * 100 + "vw";
-      s.style.fontSize = (10 + Math.random() * 14) + "px";
-      s.style.animationDuration = (6 + Math.random() * 8) + "s";
-      s.style.animationDelay = Math.random() * 5 + "s";
-      document.body.appendChild(s);
+    // Generar copos redondos de nieve
+    for (let i = 0; i < 36; i++) {
+      const dot = document.createElement("div");
+      dot.className = "snow-dot";
+      const size = 5 + Math.random() * 7;
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.animationDuration = (6 + Math.random() * 9) + "s";
+      dot.style.animationDelay = Math.random() * 6 + "s";
+      document.body.appendChild(dot);
     }
 
     function showToast(text) {
@@ -424,56 +765,42 @@
       return now.getMonth() === 11 && now.getDate() >= day;
     }
 
-    function renderGrid() {
-      grid.innerHTML = "";
-      for (let day = 1; day <= 24; day++) {
-        const btn = document.createElement("button");
-        const unlocked = canOpen(day);
-        const isOpened = openedDays.includes(day);
-
-        btn.className = "door" +
-          (day === 24 ? " day24" : "") +
-          (isOpened ? " opened" : "") +
-          (!unlocked ? " locked" : "");
-
-        btn.innerHTML = `
-          <span class="num">${day}</span>
-          <span class="icon">${isOpened ? "💖" : (unlocked ? "🎁" : "🔒")}</span>
-        `;
-
-        btn.addEventListener("click", () => {
-          if (!canOpen(day)) {
-            showToast(`Aún falta para abrir el día ${day} de diciembre 🎄`);
-            return;
-          }
-          openSurprise(day);
-        });
-
-        grid.appendChild(btn);
-      }
+    function updateDoorsState() {
+      document.querySelectorAll(".win").forEach(win => {
+        const day = Number(win.dataset.day);
+        win.classList.toggle("opened", openedDays.includes(day));
+        win.classList.toggle("locked", !canOpen(day));
+      });
     }
 
-    function openSurprise(day) {
-      const item = SORPRESAS[day] || { titulo: `Día ${day}`, mensaje: "Te amo muchísimo 💕", foto: "" };
-      modalTitle.textContent = item.titulo;
-      modalMsg.textContent = item.mensaje;
+    document.querySelectorAll(".win").forEach(win => {
+      win.addEventListener("click", () => {
+        const day = Number(win.dataset.day);
+        if (!canOpen(day)) {
+          showToast(`Aún falta para abrir el día ${day} de diciembre 🎄`);
+          return;
+        }
+        const item = SORPRESAS[day] || { titulo: `Día ${day}`, mensaje: "Te amo muchísimo 💕", foto: "" };
+        modalTitle.textContent = item.titulo;
+        modalMsg.textContent = item.mensaje;
 
-      if (item.foto && item.foto.trim() !== "") {
-        modalImg.src = item.foto;
-        modalImg.style.display = "block";
-        modalImg.onerror = () => { modalImg.style.display = "none"; };
-      } else {
-        modalImg.style.display = "none";
-      }
+        if (item.foto && item.foto.trim() !== "") {
+          modalImg.src = item.foto;
+          modalImg.style.display = "block";
+          modalImg.onerror = () => { modalImg.style.display = "none"; };
+        } else {
+          modalImg.style.display = "none";
+        }
 
-      modal.classList.add("active");
+        modal.classList.add("active");
 
-      if (!openedDays.includes(day)) {
-        openedDays.push(day);
-        localStorage.setItem("adviento_abiertos", JSON.stringify(openedDays));
-        renderGrid();
-      }
-    }
+        if (!openedDays.includes(day)) {
+          openedDays.push(day);
+          localStorage.setItem("adviento_casa_v2", JSON.stringify(openedDays));
+          updateDoorsState();
+        }
+      });
+    });
 
     document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("active"));
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("active"); });
@@ -483,10 +810,10 @@
       togglePreviewBtn.textContent = previewMode
         ? "🔒 Volver al bloqueo real por fecha"
         : "🔓 Modo Vista Previa: Desbloquear todos los días";
-      renderGrid();
+      updateDoorsState();
     });
 
-    renderGrid();
+    updateDoorsState();
   </script>
 </body>
 </html>
