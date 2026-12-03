@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tengo una sorpresa para ti 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #f8c8d8;
+      --paper-pink: #fbdbe6;
+      --crimson: #b81d38;
+      --crimson-dark: #8e1228;
+      --red-card: #d92648;
+      --gold: #e5b84b;
+      --ink: #7a1628;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Courier Prime', monospace;
+      background: radial-gradient(circle at center, #fce4ec 0%, #f5b8cd 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -20px;
+      color: rgba(217, 38, 72, 0.22);
+      font-size: 18px;
+      pointer-events: none;
+      animation: floatDown linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes floatDown {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 460px;
+      z-index: 2;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* PANTALLA 1: EL SOBRE ROSA */
+    .envelope-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 75vh;
+    }
+
+    .envelope {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #f39eb9 0%, #f7b3c9 100%);
+      border-radius: 12px;
+      padding: 22px 18px 26px;
+      box-shadow: 0 20px 45px rgba(142, 18, 40, 0.25);
+      position: relative;
+      border: 2px solid #f28dae;
+    }
+
+    .letter-card {
+      background: #fdfaf5;
+      padding: 26px 20px 44px;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      position: relative;
+      margin-bottom: -24px;
+    }
+
+    .letter-card p {
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: #6d2938;
+      margin-bottom: 12px;
+    }
+
+    .envelope-flap {
+      background: linear-gradient(180deg, #f6adc4 0%, #f194b2 100%);
+      border-top: 2px solid #e67d9f;
+      padding-top: 34px;
+      position: relative;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .heart-seal {
+      width: 58px;
+      height: 58px;
+      background: #d92648;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -62px auto 14px;
+      box-shadow: 0 8px 20px rgba(184, 29, 56, 0.45);
+      animation: pulse 1.5s infinite;
+      transition: transform 0.2s;
+      position: relative;
+      z-index: 5;
+    }
+
+    .heart-seal:hover { transform: scale(1.12); }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .stamp {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      width: 62px;
+      height: 62px;
+      border: 2px dashed rgba(138, 24, 48, 0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.52rem;
+      text-align: center;
+      color: rgba(138, 24, 48, 0.65);
+      transform: rotate(-14deg);
+      font-weight: 700;
+    }
+
+    .envelope-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 12px 6px 0;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .script-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: 1.75rem;
+      color: var(--crimson);
+      border-bottom: 1.5px solid var(--crimson);
+      padding: 0 8px;
+      display: inline-block;
+    }
+
+    /* ESTILO PERIÓDICO (PANTALLAS 2, 3 Y 4) */
+    .newspaper {
+      background: var(--paper-pink);
+      border: 2px solid #e7a5bc;
+      padding: 14px 16px 20px;
+      box-shadow: 0 18px 40px rgba(122, 22, 40, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border-top: 2px solid var(--crimson);
+      border-bottom: 1.5px solid var(--crimson);
+      padding: 4px 2px;
+      color: var(--crimson);
+      text-transform: uppercase;
+    }
+
+    .sub-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      font-weight: 700;
+      border-top: 1.5px solid var(--crimson);
+      border-bottom: 2px solid var(--crimson);
+      padding: 4px 2px;
+      margin-top: 4px;
+      color: var(--crimson);
+      text-transform: uppercase;
+    }
+
+    .gothic-title {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: clamp(2.1rem, 7.5vw, 2.9rem);
+      text-align: center;
+      color: var(--crimson);
+      margin: 6px 0 2px;
+      letter-spacing: 1px;
+    }
+
+    .hero-question-box {
+      text-align: center;
+      padding: 14px 6px 8px;
+      position: relative;
+    }
+
+    .hero-question-box .serif-lead {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--crimson);
+      letter-spacing: 1px;
+    }
+
+    .hero-question-box .script-big {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(3rem, 11vw, 4.1rem);
+      color: var(--crimson);
+      line-height: 0.95;
+      margin-top: -4px;
+      display: block;
+    }
+
+    .dist-box {
+      text-align: center;
+      margin: 10px 0 14px;
+      font-size: 0.68rem;
+      color: var(--crimson);
+    }
+
+    .dist-box .to-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: 1.85rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Columnas diario + foto */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 12px;
+      border-top: 1.5px solid rgba(184, 29, 56, 0.35);
+      border-bottom: 1.5px solid rgba(184, 29, 56, 0.35);
+      padding: 14px 0;
+    }
+
+    @media (max-width: 400px) {
+      .editorial-grid { grid-template-columns: 1fr; }
+    }
+
+    .diary-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--crimson);
+      border-bottom: 1px solid var(--crimson);
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+
+    .diary-text {
+      font-size: 0.78rem;
+      line-height: 1.48;
+      text-align: justify;
+      color: #6b1525;
+    }
+
+    .photo-frame {
+      border: 2px solid var(--crimson);
+      padding: 4px;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mission-banner {
+      background: linear-gradient(135deg, #2d4c2b, #1d331c);
+      color: #fff;
+      padding: 12px 8px;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: 2px solid var(--crimson);
+      line-height: 1.3;
+    }
+
+    /* PANTALLA 3: 05 RAZONES Y SEÑALES */
+    .reasons-header {
+      text-align: center;
+      margin: 12px 0;
+      color: var(--crimson);
+    }
+
+    .reasons-header .big-05 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .reasons-header .script-sub {
+      font-family: 'Alex Brush', cursive;
+      font-size: 2.3rem;
+      display: block;
+      margin-top: -6px;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1.5px solid var(--crimson);
+      border-bottom: 1.5px solid var(--crimson);
+    }
+
+    .r-cell {
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 108px;
+      border-right: 1.5px solid var(--crimson);
+      border-bottom: 1.5px solid var(--crimson);
+      position: relative;
+      font-size: 0.72rem;
+      line-height: 1.35;
+    }
+
+    .r-cell:nth-child(3n) { border-right: none; }
+    .r-cell:nth-child(n+7) { border-bottom: none; }
+
+    .r-num {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--crimson);
+    }
+
+    .big-heart {
+      font-size: 2.3rem;
+      color: var(--red-card);
+    }
+
+    .signs-section {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .signs-section small {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.5px;
+    }
+
+    .signs-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      color: var(--crimson);
+      margin: 2px 0;
+    }
+
+    .signs-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sign-card {
+      background: var(--red-card);
+      color: #fff;
+      padding: 12px 7px;
+      font-size: 0.68rem;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 3px;
+    }
+
+    /* PANTALLA 4: LA GRAN PREGUNTA */
+    .big-ask {
+      text-align: center;
+      padding: 20px 10px 26px;
+    }
+
+    .big-ask h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: var(--crimson);
+      margin-bottom: 14px;
+    }
+
+    .big-ask p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      color: #6b1525;
+    }
+
+    .final-q-serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 1.9rem;
+      color: var(--crimson);
+      margin-top: 10px;
+    }
+
+    .final-q-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(3.3rem, 12vw, 4.4rem);
+      color: var(--crimson);
+      line-height: 0.95;
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .answer-btn {
+      display: block;
+      width: 88%;
+      margin: 12px auto;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--crimson);
+      background: #fff5f8;
+      color: var(--crimson);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(184, 29, 56, 0.12);
+    }
+
+    .answer-btn:hover {
+      background: var(--red-card);
+      color: #fff;
+      transform: scale(1.03);
+    }
+
+    /* PANTALLA 5: CONFIRMADO OFICIALMENTE (ROJA) */
+    .confirmed-card {
+      background: radial-gradient(circle at top, #e83b58 0%, #c81e3b 100%);
+      color: #fff;
+      padding: 36px 22px 42px;
+      text-align: center;
+      border-radius: 14px;
+      box-shadow: 0 22px 50px rgba(138, 18, 40, 0.4);
+      position: relative;
+    }
+
+    .confirmed-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .doily-heart {
+      width: 250px;
+      height: 225px;
+      margin: 0 auto 24px;
+      background: #fdf8f2;
+      color: var(--crimson);
+      border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+      border: 6px dotted #f8c8d8;
+      box-shadow: 0 0 0 8px #fdf8f2, 0 12px 28px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 16px;
+    }
+
+    .doily-heart span {
+      font-family: 'Alex Brush', cursive;
+      font-size: 2.45rem;
+      line-height: 1.05;
+      color: var(--red-card);
+    }
+
+    .locket-wrap {
+      position: absolute;
+      bottom: -16px;
+      right: -12px;
+      display: flex;
+      gap: 2px;
+    }
+
+    .locket-half {
+      width: 44px;
+      height: 44px;
+      background: radial-gradient(circle at 30% 30%, #fff3c4, #e5b84b 70%, #b88924);
+      border: 3px solid #d4a02c;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--crimson);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .confirmed-msg {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      max-width: 340px;
+      margin: 14px auto 0;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      padding: 8px 14px;
+      border: 1.5px solid var(--crimson);
+      background: #f9d5e2;
+      color: var(--crimson);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 0.72rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA 1: EL SOBRE ROSA -->
+  <section class="screen active" id="screen-1">
+    <div class="envelope-wrap">
+      <div class="envelope">
+        <div class="letter-card">
+          <p id="t-sobre-1">Te tengo una sorpresa.</p>
+          <p id="t-sobre-2">Para descubrirla da click sobre el corazón</p>
+        </div>
+        <div class="envelope-flap">
+          <button class="heart-seal" onclick="goTo(2)" title="Abrir carta">❤</button>
+          <div class="stamp">POSTAL<br>DE AMOR<br>2026</div>
+          <div class="envelope-meta">
+            <div>De: <span class="script-name" id="t-de">Tu nombre</span></div>
+            <div>Para: <span class="script-name" id="t-para">María</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: EDICIÓN ESPECIAL (SIN CUPONES) -->
+  <section class="screen" id="screen-2">
+    <div class="newspaper">
+      <div class="top-bar">
+        <span>EDICIÓN ESPECIAL</span>
+        <span>SOLO PARA TI</span>
+        <span id="t-fecha-sup">DICIEMBRE 2026</span>
+      </div>
+
+      <h1 class="gothic-title" id="t-periodico-titulo">Love Edition</h1>
+
+      <div class="sub-bar">
+        <span id="t-sub-izq">UN DÍA ESPECIAL</span>
+        <span id="t-sub-cen">ME GUSTAS MUCHO</span>
+        <span id="t-sub-der">JUNTOS SIEMPRE</span>
+      </div>
+
+      <div class="hero-question-box">
+        <div class="serif-lead" id="t-portada-p1">¿PUEDO SER</div>
+        <span class="script-big" id="t-portada-p2">tu novio?</span>
+      </div>
+
+      <div class="dist-box">
+        <strong>DISTRIBUCIÓN:</strong><br>
+        EXCLUSIVA PARA LA PERSONA MÁS ESPECIAL
+        <span class="to-name" id="t-destinataria">María</span>
+      </div>
+
+      <div class="editorial-grid">
+        <div>
+          <div class="diary-head">
+            <span>Diario de amor.</span>
+            <span>Nuestra historia</span>
+          </div>
+          <p class="diary-text" id="t-carta-diario">
+            Después de que el mundo hiciera su magia y los caminos se cruzaran, quedó claro algo: quiero vivir cada día contigo. Mi corazón —la única fuente confiable en estos temas— lo tiene claro desde hace tiempo. Quiero una historia a tu lado, llena de amor, risas sinceras y momentos que se queden grabados para siempre.
+          </p>
+        </div>
+
+        <div>
+          <div class="photo-frame">
+            <img id="t-foto-portada" src="Dia1.jpg" alt="Nosotros" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'" />
+          </div>
+          <div class="mission-banner" id="t-mision">
+            ¿Aceptas la misión de empezar esta historia juntos?
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="nav-btn" onclick="goTo(1)">PAG. ANTERIOR</button>
+        <button class="nav-btn" onclick="goTo(3)">PAG. SIGUIENTE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3: 05 RAZONES Y SEÑALES -->
+  <section class="screen" id="screen-3">
+    <div class="newspaper">
+      <div class="top-bar">
+        <span>EDICIÓN ESPECIAL</span>
+        <span>SOLO PARA TI</span>
+        <span>DICIEMBRE 2026</span>
+      </div>
+      <div class="sub-bar">
+        <span>UN DÍA ESPECIAL</span>
+        <span>ME GUSTAS MUCHO</span>
+        <span>JUNTOS SIEMPRE</span>
+      </div>
+
+      <div class="reasons-header">
+        <div class="big-05">05 Razones</div>
+        <div style="font-family:'Playfair Display',serif; font-weight:800; font-size:1.3rem;">por las que eres</div>
+        <span class="script-sub">Mi elección Perfecta</span>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="r-cell">
+          <span class="r-num">1</span>
+          <p id="t-razon-1">Tienes la sonrisa más linda del universo.</p>
+        </div>
+        <div class="r-cell"><span class="big-heart">❤</span></div>
+        <div class="r-cell">
+          <span class="r-num">3</span>
+          <p id="t-razon-3">Contigo, cualquier día se siente especial.</p>
+        </div>
+
+        <div class="r-cell"><span class="big-heart">❤</span></div>
+        <div class="r-cell">
+          <span class="r-num">2</span>
+          <p id="t-razon-2">Haces que mi corazón lata más rápido cada vez que te pienso.</p>
+        </div>
+        <div class="r-cell"><span class="big-heart">❤</span></div>
+
+        <div class="r-cell">
+          <span class="r-num">4</span>
+          <p id="t-razon-4">Eres mi persona favorita para compartir momentos.</p>
+        </div>
+        <div class="r-cell"><span class="big-heart">❤</span></div>
+        <div class="r-cell">
+          <span class="r-num">5</span>
+          <p id="t-razon-5">No imagino a nadie más a mi lado en cada aventura.</p>
+        </div>
+      </div>
+
+      <div class="signs-section">
+        <small>SEÑALES DE QUE</small>
+        <h3>Debes decir “Sí”</h3>
+        <p style="font-size:0.72rem;">Estudios recientes han demostrado que:</p>
+
+        <div class="signs-cards">
+          <div class="sign-card" id="t-senal-1">Si estás leyendo esto, significa que el destino nos ha unido.</div>
+          <div class="sign-card" id="t-senal-2">Si has sonreído al menos una vez, es una señal obvia.</div>
+          <div class="sign-card" id="t-senal-3">Si te gusta el romance, somos un match perfecto.</div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="nav-btn" onclick="goTo(2)">PAG. ANTERIOR</button>
+        <button class="nav-btn" onclick="goTo(4)">PAG. SIGUIENTE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 4: LA GRAN PREGUNTA -->
+  <section class="screen" id="screen-4">
+    <div class="newspaper">
+      <div class="top-bar">
+        <span>EDICIÓN ESPECIAL</span>
+        <span>SOLO PARA TI</span>
+        <span>DICIEMBRE 2026</span>
+      </div>
+      <div class="sub-bar">
+        <span>UN DÍA ESPECIAL</span>
+        <span>ME GUSTAS MUCHO</span>
+        <span>JUNTOS SIEMPRE</span>
+      </div>
+
+      <div class="big-ask">
+        <h2>La gran pregunta</h2>
+        <p id="t-pregunta-intro">
+          Después de analizar los hechos, recopilar datos y comprobar la química innegable entre nosotros...
+        </p>
+        <p>Así que ahora sí...</p>
+        <p>con el corazón en la mano</p>
+        <p>y una sonrisa nerviosa:</p>
+
+        <div class="final-q-serif" id="t-pregunta-1">¿Puedo ser</div>
+        <span class="final-q-script" id="t-pregunta-2">tu novio?</span>
+
+        <p style="font-size:0.85rem; margin-bottom:10px;">Elige tu respuesta:</p>
+
+        <button class="answer-btn" onclick="confirmar()" id="t-btn-1">OBVIO, LO ESTABA ESPERANDO</button>
+        <button class="answer-btn" onclick="confirmar()" id="t-btn-2">SI! POR SUPUESTOOO</button>
+      </div>
+
+      <div class="nav-footer">
+        <button class="nav-btn" onclick="goTo(3)">PAG. ANTERIOR</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 5: CONFIRMADO OFICIALMENTE -->
+  <section class="screen" id="screen-5">
+    <div class="confirmed-card">
+      <h2>Confirmado<br>oficialmente:</h2>
+
+      <div class="doily-heart">
+        <span id="t-confirmado-1">¡Ya somos</span>
+        <span id="t-confirmado-2">novios! 💖</span>
+
+        <div class="locket-wrap">
+          <div class="locket-half" id="t-inicial-1">M</div>
+          <div class="locket-half" id="t-inicial-2">T</div>
+        </div>
+      </div>
+
+      <p class="confirmed-msg" id="t-mensaje-final">
+        Gracias por decir que sí. Prepárate para días bonitos, sonrisas inevitables y recuerdos que se van a quedar para siempre.
+      </p>
+
+      <div style="margin-top:26px;">
+        <button class="nav-btn" style="background:rgba(255,255,255,0.2); color:#fff; border-color:#fff;" onclick="goTo(1)">Volver al inicio 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // PERSONALIZA AQUÍ TUS FRASECITAS, NOMBRES, INICIALES Y FOTO
+    // =========================================================================
+    const TEXTOS = {
+      de: "Tu amor",                // <-- Pon tu nombre o apodo aquí
+      para: "María",
+      sobreLinea1: "Te tengo una sorpresa.",
+      sobreLinea2: "Para descubrirla da click sobre el corazón",
+
+      fechaSuperior: "DICIEMBRE 2026",
+      subIzquierda: "UN DÍA ESPECIAL",
+      subCentro: "ME GUSTAS MUCHO",
+      subDerecha: "JUNTOS POR SIEMPRE",
+      portadaPreguntaParte1: "¿PUEDO SER",
+      portadaPreguntaParte2: "tu novio?",
+      destinataria: "María",
+      cartaDiario: "Después de que el mundo hiciera su magia y los caminos se cruzaran, quedó claro algo: quiero vivir cada día contigo. Mi corazón —la única fuente confiable en estos temas— lo tiene claro desde hace tiempo. Quiero una historia a tu lado, llena de amor, risas sinceras y momentos que se queden grabados para siempre.",
+      fotoPortada: "Dia1.jpg",       // <-- Foto que saldrá en la página 2 (usa Dia1.jpg o la que subas)
+      bannerMision: "¿Aceptas la misión de ser mi novia?",
+
+      razon1: "Tienes la sonrisa más linda del universo.",
+      razon2: "Haces que mi corazón lata más rápido cada vez que te pienso.",
+      razon3: "Contigo, cualquier día se siente especial.",
+      razon4: "Eres mi persona favorita para compartir momentos.",
+      razon5: "No imagino a nadie más a mi lado en cada aventura.",
+      senal1: "Si estás leyendo esto, significa que el destino nos ha unido.",
+      senal2: "Si has sonreído al menos una vez, es una señal obvia.",
+      senal3: "Si te gusta el romance, somos un match perfecto.",
+
+      preguntaIntro: "Después de analizar los hechos, recopilar datos y comprobar la química innegable entre nosotros...",
+      preguntaParte1: "¿Puedo ser",
+      preguntaParte2: "tu novio?",
+      botonRespuesta1: "OBVIO, LO ESTABA ESPERANDO",
+      botonRespuesta2: "SI! POR SUPUESTOOO",
+
+      confirmadoParte1: "¡Ya somos",
+      confirmadoParte2: "novios! 💖",
+      inicial1: "M",                 // <-- Primera letra del corazón dorado
+      inicial2: "D",                 // <-- Segunda letra del corazón dorado
+      mensajeFinal: "Gracias por decir que sí. Prepárate para días bonitos, sonrisas inevitables y recuerdos que se van a quedar para siempre."
+    };
+
+    document.getElementById("t-de").textContent = TEXTOS.de;
+    document.getElementById("t-para").textContent = TEXTOS.para;
+    document.getElementById("t-sobre-1").textContent = TEXTOS.sobreLinea1;
+    document.getElementById("t-sobre-2").textContent = TEXTOS.sobreLinea2;
+    document.getElementById("t-fecha-sup").textContent = TEXTOS.fechaSuperior;
+    document.getElementById("t-sub-izq").textContent = TEXTOS.subIzquierda;
+    document.getElementById("t-sub-cen").textContent = TEXTOS.subCentro;
+    document.getElementById("t-sub-der").textContent = TEXTOS.subDerecha;
+    document.getElementById("t-portada-p1").textContent = TEXTOS.portadaPreguntaParte1;
+    document.getElementById("t-portada-p2").textContent = TEXTOS.portadaPreguntaParte2;
+    document.getElementById("t-destinataria").textContent = TEXTOS.destinataria;
+    document.getElementById("t-carta-diario").textContent = TEXTOS.cartaDiario;
+    document.getElementById("t-foto-portada").src = TEXTOS.fotoPortada;
+    document.getElementById("t-mision").textContent = TEXTOS.bannerMision;
+    document.getElementById("t-razon-1").textContent = TEXTOS.razon1;
+    document.getElementById("t-razon-2").textContent = TEXTOS.razon2;
+    document.getElementById("t-razon-3").textContent = TEXTOS.razon3;
+    document.getElementById("t-razon-4").textContent = TEXTOS.razon4;
+    document.getElementById("t-razon-5").textContent = TEXTOS.razon5;
+    document.getElementById("t-senal-1").textContent = TEXTOS.senal1;
+    document.getElementById("t-senal-2").textContent = TEXTOS.senal2;
+    document.getElementById("t-senal-3").textContent = TEXTOS.senal3;
+    document.getElementById("t-pregunta-intro").textContent = TEXTOS.preguntaIntro;
+    document.getElementById("t-pregunta-1").textContent = TEXTOS.preguntaParte1;
+    document.getElementById("t-pregunta-2").textContent = TEXTOS.preguntaParte2;
+    document.getElementById("t-btn-1").textContent = TEXTOS.botonRespuesta1;
+    document.getElementById("t-btn-2").textContent = TEXTOS.botonRespuesta2;
+    document.getElementById("t-confirmado-1").textContent = TEXTOS.confirmadoParte1;
+    document.getElementById("t-confirmado-2").textContent = TEXTOS.confirmadoParte2;
+    document.getElementById("t-inicial-1").textContent = TEXTOS.inicial1;
+    document.getElementById("t-inicial-2").textContent = TEXTOS.inicial2;
+    document.getElementById("t-mensaje-final").textContent = TEXTOS.mensajeFinal;
+
+    function goTo(num) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen-" + num).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function confirmar() {
+      goTo(5);
+      lanzarCorazones();
+    }
+
+    function lanzarCorazones() {
+      for (let i = 0; i < 35; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = i % 2 === 0 ? "💖" : "✨";
+        p.style.color = "#fff";
+        p.style.fontSize = (16 + Math.random() * 14) + "px";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 5500);
+      }
+    }
+
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.textContent = "❤";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDuration = (7 + Math.random() * 8) + "s";
+      p.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(p);
+    }
+  </script>
+</body>
+</html>
