@@ -392,6 +392,24 @@
       margin-top: 10px;
     }
 
+    .special-link-btn {
+      display: none;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #f47aa6, #d94c7e);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(217, 76, 126, 0.38);
+      transition: transform 0.2s ease;
+    }
+
+    .special-link-btn:hover {
+      transform: scale(1.04);
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -649,6 +667,7 @@
       <h2 id="modalTitle">Día 1</h2>
       <img id="modalImg" src="" alt="Recuerdo juntos" />
       <p id="modalMsg"></p>
+      <a id="modalLink" class="special-link-btn" href="#">Abrir sorpresa especial del Día 5 💌</a>
     </div>
   </div>
 
@@ -656,14 +675,14 @@
 
   <script>
     // =========================================================
-    // TUS 25 MENSAJES PERSONALIZADOS PARA MARÍA
+    // TUS 25 MENSAJES PERSONALIZADOS PARA MARÍA (CON LINK EN EL DÍA 5)
     // =========================================================
     const SORPRESAS = {
       1:  { titulo: "Día 1 ✨", mensaje: "Holaa María, Feliz 1 de diciembre espero que sea nuestro primer diciembre de muchos juntos, Teamo. 💗", foto: "Dia1.jpg" },
       2:  { titulo: "Día 2 💕", mensaje: "Hola mi amorcito paso a decirte que eres la persona con la que me siento seguro, y te amooo mil millones.", foto: "Dia2.jpg" },
       3:  { titulo: "Día 3 🌹", mensaje: "Tu eres la niña que más anhelo en mi vida y quiero en mi vida, mientras estemos juntos (espero y siempre) prometo hacerte sonreir siempre.", foto: "Dia3.jpg" },
       4:  { titulo: "Día 4 🤗", mensaje: "Marisita te amo tanto, todo con nosotros a sido muy rápido pero no importa, porque no te dejare ir y suena egoísta pero te quiero para mí siempre y nunca dejarnos muero por abrazarte.", foto: "Dia4.jpg" },
-      5:  { titulo: "Día 5 💪💖", mensaje: "Tengo mil frases para ti, pero hoy es distinto, se que estoy muy seguro de lo que voy a hacer, no me importan los problemas, ni la distancia voy a luchar por que lo nuestro funcione.", foto: "Dia5.jpg" },
+      5:  { titulo: "Día 5 💪💖", mensaje: "Tengo mil frases para ti, pero hoy es distinto, se que estoy muy seguro de lo que voy a hacer, no me importan los problemas, ni la distancia voy a luchar por que lo nuestro funcione.", foto: "Dia5.jpg", link: "novios.html" },
       6:  { titulo: "Día 6 ✨", mensaje: "Mi niña si sale todo bien es mi primer día de novio contigo quiero decirte que eres mi paz, mi tranquilidad, mi alegría, mi esperanza, mi luz en los días malos, Te adoroooo💗", foto: "Dia6.jpg" },
       7:  { titulo: "Día 7 💭", mensaje: "Mi amorrr otro día más, siempre estoy pensando en ti, aún cuando tengo mil cosas, siempre estás en mi mente y me encanta verte pasar, caminar y sonreir. Me encantasssss", foto: "Dia7.jpg" },
       8:  { titulo: "Día 8 🙏✨", mensaje: "Estoy muy agradecido con Dios por haberme puesto en tu camino, sabes que no soy creyente, pero estoy empezando a creer en Dios por lo que ha hecho por mi. Eres la razón de mi creencia en las cosas buenas.", foto: "Dia8.jpg" },
@@ -690,6 +709,7 @@
     const modalTitle = document.getElementById("modalTitle");
     const modalImg = document.getElementById("modalImg");
     const modalMsg = document.getElementById("modalMsg");
+    const modalLink = document.getElementById("modalLink");
     const toast = document.getElementById("toast");
     const togglePreviewBtn = document.getElementById("togglePreview");
 
@@ -746,6 +766,13 @@
           modalImg.onerror = () => { modalImg.style.display = "none"; };
         } else {
           modalImg.style.display = "none";
+        }
+
+        if (item.link) {
+          modalLink.href = item.link;
+          modalLink.style.display = "inline-block";
+        } else {
+          modalLink.style.display = "none";
         }
 
         modal.classList.add("active");
