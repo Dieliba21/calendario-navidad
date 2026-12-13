@@ -36,7 +36,6 @@
       position: relative;
     }
 
-    /* Copos de nieve redondos suaves */
     .snow-dot {
       position: fixed;
       top: -15px;
@@ -73,7 +72,6 @@
       margin-top: 4px;
     }
 
-    /* Escena de la casita ilustrada */
     .scene {
       position: relative;
       width: 100%;
@@ -146,12 +144,8 @@
       box-shadow: 0 8px 20px rgba(255, 226, 138, 0.45);
     }
 
-    .arch {
-      border-radius: 50% 50% 4px 4px / 38% 38% 4px 4px;
-    }
-    .arch-tall {
-      border-radius: 50% 50% 4px 4px / 24% 24% 4px 4px;
-    }
+    .arch { border-radius: 50% 50% 4px 4px / 38% 38% 4px 4px; }
+    .arch-tall { border-radius: 50% 50% 4px 4px / 24% 24% 4px 4px; }
 
     .bg-blue   { background: var(--win-blue); }
     .bg-yellow { background: var(--win-yellow); }
@@ -226,11 +220,8 @@
       z-index: 4;
     }
 
-    .win.locked {
-      filter: brightness(0.94);
-    }
+    .win.locked { filter: brightness(0.94); }
 
-    /* Ubicación exacta en la cuadrícula (1 al 25) */
     .d2  { grid-column: 1 / 3; grid-row: 1; }
     .d3  { grid-column: 3 / 4; grid-row: 1; }
     .d4  { grid-column: 4 / 5; grid-row: 1 / 3; }
@@ -406,9 +397,7 @@
       transition: transform 0.2s ease;
     }
 
-    .special-link-btn:hover {
-      transform: scale(1.04);
-    }
+    .special-link-btn:hover { transform: scale(1.04); }
 
     .toast {
       position: fixed;
@@ -660,29 +649,25 @@
     <button class="btn-preview" id="togglePreview">🔓 Modo Vista Previa: Desbloquear todos los días</button>
   </div>
 
-  <!-- Modal Polaroid -->
   <div class="modal-backdrop" id="modal">
     <div class="polaroid">
       <button class="close-btn" id="closeModal">✕</button>
       <h2 id="modalTitle">Día 1</h2>
       <img id="modalImg" src="" alt="Recuerdo juntos" />
       <p id="modalMsg"></p>
-      <a id="modalLink" class="special-link-btn" href="#">Abrir sorpresa especial del Día 5 💌</a>
+      <a id="modalLink" class="special-link-btn" href="#">Abrir sorpresa especial 💌</a>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================
-    // TUS 25 MENSAJES PERSONALIZADOS PARA MARÍA (CON LINK EN EL DÍA 5)
-    // =========================================================
     const SORPRESAS = {
       1:  { titulo: "Día 1 ✨", mensaje: "Holaa María, Feliz 1 de diciembre espero que sea nuestro primer diciembre de muchos juntos, Teamo. 💗", foto: "Dia1.jpg" },
       2:  { titulo: "Día 2 💕", mensaje: "Hola mi amorcito paso a decirte que eres la persona con la que me siento seguro, y te amooo mil millones.", foto: "Dia2.jpg" },
       3:  { titulo: "Día 3 🌹", mensaje: "Tu eres la niña que más anhelo en mi vida y quiero en mi vida, mientras estemos juntos (espero y siempre) prometo hacerte sonreir siempre.", foto: "Dia3.jpg" },
       4:  { titulo: "Día 4 🤗", mensaje: "Marisita te amo tanto, todo con nosotros a sido muy rápido pero no importa, porque no te dejare ir y suena egoísta pero te quiero para mí siempre y nunca dejarnos muero por abrazarte.", foto: "Dia4.jpg" },
-      5:  { titulo: "Día 5 💪💖", mensaje: "Tengo mil frases para ti, pero hoy es distinto, se que estoy muy seguro de lo que voy a hacer, no me importan los problemas, ni la distancia voy a luchar por que lo nuestro funcione.", foto: "Dia5.jpg", link: "novios.html" },
+      5:  { titulo: "Día 5 💪💖", mensaje: "Tengo mil frases para ti, pero hoy es distinto, se que estoy muy seguro de lo que voy a hacer, no me importan los problemas, ni la distancia voy a luchar por que lo nuestro funcione.", foto: "Dia5.jpg", link: "novios.html", btnText: "Abrir sorpresa especial del Día 5 💌" },
       6:  { titulo: "Día 6 ✨", mensaje: "Mi niña si sale todo bien es mi primer día de novio contigo quiero decirte que eres mi paz, mi tranquilidad, mi alegría, mi esperanza, mi luz en los días malos, Te adoroooo💗", foto: "Dia6.jpg" },
       7:  { titulo: "Día 7 💭", mensaje: "Mi amorrr otro día más, siempre estoy pensando en ti, aún cuando tengo mil cosas, siempre estás en mi mente y me encanta verte pasar, caminar y sonreir. Me encantasssss", foto: "Dia7.jpg" },
       8:  { titulo: "Día 8 🙏✨", mensaje: "Estoy muy agradecido con Dios por haberme puesto en tu camino, sabes que no soy creyente, pero estoy empezando a creer en Dios por lo que ha hecho por mi. Eres la razón de mi creencia en las cosas buenas.", foto: "Dia8.jpg" },
@@ -691,7 +676,7 @@
       11: { titulo: "Día 11 💖", mensaje: "Si hoy nadie te lo ha dicho, quiero recordarte que eres muy especial para mí la chica que más amo y la que quiero que sea la elegida.💗", foto: "Dia11.jpg" },
       12: { titulo: "Día 12 🌙", mensaje: "Siempre eres mi primer pensamiento al despertar y el último antes de dormir y aunque este dormido trato de soñar contigo.", foto: "Dia12.jpg" },
       13: { titulo: "Día 13 💑", mensaje: "Muero por que pasemos una noche abrazaditos, juntitos como siempre lo hemos soñado y besarnos todo el tiempo (me pashe me pashe)", foto: "Dia13.jpg" },
-      14: { titulo: "Día 14 🥰", mensaje: "Mill gracias por todo lo que causas en mi, gracias por apoyarme en cada decisión que tomo, Te amooo", foto: "Dia14.jpg" },
+      14: { titulo: "Día 14 🥰", mensaje: "Mill gracias por todo lo que causas en mi, gracias por apoyarme en cada decisión que tomo, Te amooo", foto: "Dia14.jpg", link: "cita14.html", btnText: "Abrir invitación especial del Día 14 💌" },
       15: { titulo: "Día 15 🌟", mensaje: "Ni todas las luces de diciembre brillan tanto como tus ojos, las perlas mas brillantes y lindas, te lo digo siempre me encantan tus ojos mi linda.", foto: "Dia15.jpg" },
       16: { titulo: "Día 16 💘", mensaje: "Si tuviera que volver a conocerte, volvería a elegirte sin pensarlo.", foto: "Dia16.jpg" },
       17: { titulo: "Día 17 🌠", mensaje: "Mi único deseo de todos los años va a ser vivir más experiencias contigo, porque me muero por descubrir mi vida junto a ti", foto: "Dia17.jpg" },
@@ -716,7 +701,6 @@
     let previewMode = false;
     let openedDays = JSON.parse(localStorage.getItem("adviento_casa_v2") || "[]");
 
-    // Generar copos redondos de nieve
     for (let i = 0; i < 36; i++) {
       const dot = document.createElement("div");
       dot.className = "snow-dot";
@@ -770,6 +754,7 @@
 
         if (item.link) {
           modalLink.href = item.link;
+          modalLink.textContent = item.btnText || "Abrir sorpresa especial 💌";
           modalLink.style.display = "inline-block";
         } else {
           modalLink.style.display = "none";
