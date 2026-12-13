@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Una invitación especial para María 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fcf9f7;
+      --env-pink: #f4a4be;
+      --env-pink-light: #f9bfd2;
+      --coral-bg: #d95d67;
+      --rose-border: #d87a98;
+      --text-dark: #3b232a;
+      --text-rose: #9e3b56;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: #f5eef0;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .browser-card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--bg-cream);
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(90, 35, 50, 0.18);
+      overflow: hidden;
+      border: 1px solid #eadadd;
+    }
+
+    .browser-bar {
+      background: #f3ecee;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid #e5d4d8;
+    }
+
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+
+    .screen { display: none; animation: fadeSlide 0.45s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* PANTALLA 1: SOBRE CERRADO */
+    .p1-box {
+      padding: 44px 20px 48px;
+      text-align: center;
+      background: #fffdfb;
+    }
+
+    .p1-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+      color: var(--text-dark);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .closed-envelope {
+      width: 100%;
+      max-width: 340px;
+      height: 215px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--env-pink-light) 0%, var(--env-pink) 100%);
+      border-radius: 6px;
+      position: relative;
+      box-shadow: 0 14px 30px rgba(216, 122, 152, 0.35);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      overflow: hidden;
+    }
+
+    .closed-envelope:hover { transform: scale(1.03); }
+
+    .closed-envelope::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 118px;
+      background: linear-gradient(180deg, #f8b8cd 0%, #ee96b3 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      z-index: 2;
+    }
+
+    .closed-envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(226, 126, 158, 0.35) 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -42%);
+      width: 54px;
+      height: 54px;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #f2ebe9 70%, #dfd3d0);
+      border-radius: 50%;
+      border: 3px solid #f7f2f0;
+      box-shadow: 0 4px 12px rgba(120, 45, 65, 0.28);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose-border);
+      font-size: 1.25rem;
+      animation: heartbeat 1.6s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: translate(-50%, -42%) scale(1); }
+      50% { transform: translate(-50%, -42%) scale(1.09); }
+    }
+
+    .click-hint {
+      margin-top: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    /* PANTALLA 2: SOBRE ABIERTO */
+    .p2-box {
+      padding: 36px 20px 0;
+      text-align: center;
+      background: #fffdfb;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .open-envelope-scene {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+      padding-top: 32px;
+    }
+
+    .env-back-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 150px;
+      background: #f09bb7;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      z-index: 1;
+    }
+
+    .invite-slip {
+      position: relative;
+      z-index: 2;
+      background: #fcf8f6;
+      width: 84%;
+      margin: 0 auto;
+      padding: 26px 18px 75px;
+      border-radius: 4px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+      border: 1px solid #f0e4e6;
+    }
+
+    .invite-slip .lead-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+    }
+
+    .invite-slip .script-q {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.4rem, 8vw, 3.1rem);
+      color: #c25978;
+      line-height: 1.05;
+      margin: 4px 0 18px;
+      display: block;
+    }
+
+    .check-options {
+      display: flex;
+      justify-content: center;
+      gap: 34px;
+      margin-top: 8px;
+    }
+
+    .check-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      transition: transform 0.2s;
+    }
+
+    .check-btn:hover { transform: scale(1.08); }
+
+    .checkbox-square {
+      width: 44px;
+      height: 44px;
+      border: 2px solid #b58d98;
+      border-radius: 6px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #d95d67;
+    }
+
+    .env-front-pocket {
+      position: relative;
+      z-index: 3;
+      height: 120px;
+      margin-top: -58px;
+      background: linear-gradient(180deg, #f6adc5 0%, #ee92b0 100%);
+      clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* PANTALLA 3: CARTA */
+    .p3-floral-bg {
+      background: linear-gradient(135deg, #e78ca3 0%, #d86d88 50%, #e78ca3 100%);
+      padding: 24px 18px;
+      position: relative;
+    }
+
+    .floral-deco {
+      position: absolute;
+      font-size: 3.2rem;
+      opacity: 0.35;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .letter-paper {
+      background: #fffdfb;
+      padding: 28px 24px;
+      border-radius: 4px;
+      box-shadow: 0 12px 32px rgba(95, 25, 45, 0.25);
+      position: relative;
+      z-index: 2;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .letter-header {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-rose);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .letter-body p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      line-height: 1.62;
+      color: #2f1c21;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    /* PANTALLA 4: CITA */
+    .p4-stripes {
+      background: repeating-linear-gradient(
+        90deg,
+        #f9cedc,
+        #f9cedc 16px,
+        #fff9fb 16px,
+        #fff9fb 32px
+      );
+      padding: 24px 18px;
+    }
+
+    .scallop-frame {
+      background: #fffdfb;
+      border: 4px solid #e286a3;
+      border-radius: 36px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 0 0 5px #fffdfb, 0 12px 28px rgba(158, 59, 86, 0.18);
+      position: relative;
+    }
+
+    .date-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .date-main {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.65rem, 5vw, 2.25rem);
+      letter-spacing: 2px;
+      color: var(--text-dark);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .date-note {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: #5c333e;
+      max-width: 410px;
+      margin: 0 auto 18px;
+      font-style: italic;
+    }
+
+    .date-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1.5px solid #d6b4be;
+      padding-top: 14px;
+      margin-top: 6px;
+    }
+
+    .detail-col:first-child {
+      border-right: 1.5px solid #d6b4be;
+      padding-right: 10px;
+    }
+
+    .detail-col:last-child { padding-left: 10px; }
+
+    .detail-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .detail-col p {
+      font-size: 1.02rem;
+      line-height: 1.4;
+      color: #4a2a33;
+    }
+
+    /* PANTALLA 5: FLORES */
+    .p5-coral {
+      background: var(--coral-bg);
+      padding: 32px 22px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+
+    @media (max-width: 520px) {
+      .p5-coral {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .lace-square {
+      background: #fffdfb;
+      color: var(--text-dark);
+      padding: 24px 18px;
+      border: 4px dotted #e89ab0;
+      box-shadow: 0 0 0 6px #fffdfb, 0 14px 30px rgba(90, 20, 30, 0.25);
+      text-align: center;
+    }
+
+    .lace-square h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      line-height: 1.45;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #3b232a;
+    }
+
+    .lace-square p {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #6b3b47;
+    }
+
+    .bouquet-side { text-align: center; }
+
+    .bouquet-caption {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffe8ec;
+      margin-bottom: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .soft-btn {
+      background: #fffdfb;
+      color: var(--text-rose);
+      border: 1.5px solid #e286a3;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .soft-btn:hover {
+      background: var(--text-rose);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="browser-card">
+    <div class="browser-bar">
+      <span class="dot r"></span>
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+    </div>
+
+    <section class="screen active" id="p1">
+      <div class="p1-box">
+        <h1 class="p1-title">Para mi querida, María</h1>
+        <div class="closed-envelope" onclick="showScreen(2)">
+          <div class="wax-seal">❤</div>
+        </div>
+        <p class="click-hint" onclick="showScreen(2)">¡Haz clic para abrir! 💌</p>
+      </div>
+    </section>
+
+    <section class="screen" id="p2">
+      <div class="p2-box">
+        <div class="open-envelope-scene">
+          <div class="env-back-flap"></div>
+          <div class="invite-slip">
+            <span class="lead-q">¿Quieres</span>
+            <span class="script-q">salir conmigo?</span>
+            <div class="check-options">
+              <button class="check-btn" onclick="showScreen(3)">
+                <span class="checkbox-square">✓</span>
+                <span>Sí</span>
+              </button>
+              <button class="check-btn" onclick="showScreen(3)">
+                <span class="checkbox-square">♥</span>
+                <span>Tal vez</span>
+              </button>
+            </div>
+          </div>
+          <div class="env-front-pocket"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="p3">
+      <div class="p3-floral-bg">
+        <span class="floral-deco" style="top:8px; left:10px;">🌸</span>
+        <span class="floral-deco" style="top:12px; right:12px;">🌺</span>
+        <span class="floral-deco" style="bottom:12px; left:14px;">🌺</span>
+        <span class="floral-deco" style="bottom:8px; right:10px;">🌸</span>
+
+        <div class="letter-paper">
+          <div class="letter-header">
+            Para María<br>
+            De Diego
+          </div>
+          <div class="letter-body">
+            <p>
+              Holaa querida amada mía estoy invitándote a salir el día viernes 18 conmigo, una salida distinta a las de siempre, vamos a ver <strong>Avengers Doomsday</strong>, la película más esperada del año para mí y verla contigo va a ser una de las cosas más increíbles que me ha pasado (por favor intenta pedir permiso mi amor).
+            </p>
+            <p>
+              Antes de nada quiero pedirte disculpa por haberte hecho sentir mal, no quiero estar mal con usted, no me gusta estar mal con usted, sé que no lo hiciste con mala intención (yo hubiera hecho lo mismo si era un amigo mío), y te entiendo de verdad, no te juzgo, y no desconfío, creo ciegamente en ti, <strong>CREO EN TI MÁS QUE EN NADIE, CREO EN TI MARÍA</strong>, y te creo porque te amo, confío en mi novia, sin importar la opinión de los demás.
+            </p>
+            <p>
+              Te amo perdidamente, te amo más que a nada, estoy dispuesto a sacrificar todo de mí para que estemos bien, este amor que te tengo es lo más bonito que tengo, tú eres lo más bonito que tengo, de verdad te amo con todo el corazón. Y no te miento cuando te digo que quiero que lleguemos hasta viejitos porque si no eres tú no quiero a nadie más.
+            </p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="soft-btn" onclick="showScreen(2)">← Atrás</button>
+          <button class="soft-btn" onclick="showScreen(4)">Ver detalles de nuestra cita →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="p4">
+      <div class="p4-stripes">
+        <div class="scallop-frame">
+          <p class="date-sub">Acompáñame a una</p>
+          <h2 class="date-main">CITA ROMÁNTICA</h2>
+          <p class="date-note">
+            Mi amor, retomando nuestra cita: hagamos todo lo posible por ir este viernes. Me hace muchísima ilusión compartir esta tarde contigo, ver la película juntos y disfrutar nuestro momento especial. ¡Pide permiso por favor! 💕
+          </p>
+          <div class="date-details">
+            <div class="detail-col">
+              <h4>Fecha</h4>
+              <p>Viernes 18<br>de Diciembre</p>
+            </div>
+            <div class="detail-col">
+              <h4>Plan</h4>
+              <p>Cine juntos 🎬<br>Avengers Doomsday</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="soft-btn" onclick="showScreen(3)">← Leer carta</button>
+          <button class="soft-btn" onclick="showScreen(5)">Continuar →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="p5">
+      <div class="p5-coral">
+        <div class="lace-square">
+          <h3>¡TU PRESENCIA ES MI MAYOR HONOR!</h3>
+          <p>
+            Tengo el enorme honor de estar contigo, llamarte mi novia y salir al cine a tu lado.<br><br>
+            ¡Muero de ganas por verte, María! 💖
+          </p>
+        </div>
+
+        <div class="bouquet-side">
+          <p class="bouquet-caption">Aquí tienes un ramo para ti 🌸</p>
+          <svg viewBox="0 0 220 230" width="190" height="200" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="45,115 175,115 125,220 95,220" fill="#e8cfa8" stroke="#d4b587" stroke-width="2"/>
+            <polygon points="60,115 160,115 120,218 100,218" fill="#f3dfc0"/>
+            <path d="M110 155 L75 75 M110 155 L110 62 M110 155 L145 78 M110 155 L90 95 M110 155 L130 95" stroke="#4a8c59" stroke-width="5" stroke-linecap="round"/>
+            <path d="M88 125 Q60 105 68 85 Q88 100 95 125 Z" fill="#5da66d"/>
+            <path d="M132 125 Q160 105 152 85 Q132 100 125 125 Z" fill="#5da66d"/>
+            <g transform="translate(62,48)">
+              <path d="M0 24 C0 6 26 6 26 24 C26 35 0 35 0 24 Z" fill="#f497b6"/>
+              <path d="M6 24 L13 8 L20 24 Z" fill="#fbb6ce"/>
+            </g>
+            <g transform="translate(97,36)">
+              <path d="M0 26 C0 6 28 6 28 26 C28 38 0 38 0 26 Z" fill="#ee7fa4"/>
+              <path d="M6 26 L14 8 L22 26 Z" fill="#f9acc6"/>
+            </g>
+            <g transform="translate(132,50)">
+              <path d="M0 24 C0 6 26 6 26 24 C26 35 0 35 0 24 Z" fill="#f497b6"/>
+              <path d="M6 24 L13 8 L20 24 Z" fill="#fbb6ce"/>
+            </g>
+            <g transform="translate(78,72)">
+              <path d="M0 22 C0 5 24 5 24 22 C24 33 0 33 0 22 Z" fill="#f7a8c2"/>
+            </g>
+            <g transform="translate(118,72)">
+              <path d="M0 22 C0 5 24 5 24 22 C24 33 0 33 0 22 Z" fill="#e9759c"/>
+            </g>
+            <path d="M92 162 Q110 172 128 162" stroke="#e26d8a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="110" cy="166" r="6" fill="#d95d67"/>
+          </svg>
+        </div>
+      </div>
+      <div style="background:#d95d67; padding-bottom:18px; text-align:center;">
+        <button class="soft-btn" onclick="showScreen(1)">Volver a abrir el sobre 💌</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showScreen(n) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("p" + n).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
