@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171231">
+  <title>Día 21 · Nuestro hilo rojo</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    :root {
+      color-scheme: dark;
+      --ink: #362136;
+      --snow: #fff8ef;
+      --thread: #ff4975;
+      font-family: system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--snow);
+      background: radial-gradient(ellipse at 50% 10%, #3a315d, #171231 58%, #110d22);
+    }
+    main { width: min(100%, 38rem); margin: auto; padding: 1.4rem 1.1rem 3rem; }
+    a { color: #ffcfda; text-underline-offset: .25em; }
+    .home { display: inline-block; padding: .7rem .1rem; font-size: .9rem; }
+    .scene { padding-top: clamp(2rem, 8vh, 5rem); text-align: center; }
+    .day { margin: 0 0 .7rem; color: #ffc1d3; font-size: .82rem; letter-spacing: .18em; }
+    h1, h2, blockquote { font-family: Georgia, serif; font-weight: 400; }
+    h1 { margin: 0; font-size: clamp(2.7rem, 10vw, 5rem); line-height: .98; text-wrap: balance; }
+    .intro { color: #e2d6ed; margin: 1.35rem auto 0; max-width: 27ch; line-height: 1.55; }
+    .stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      overflow: clip;
+      min-height: clamp(15rem, 52vw, 20rem);
+      background:
+        radial-gradient(circle at 15% 23%, #fff9 0 1px, transparent 2px),
+        radial-gradient(circle at 82% 19%, #fff8 0 2px, transparent 3px),
+        radial-gradient(circle at 88% 58%, #fff8 0 1px, transparent 2px),
+        radial-gradient(circle at 23% 73%, #ffccdba6 0 1px, transparent 2px),
+        radial-gradient(ellipse, #8f41673b, transparent 65%);
+    }
+    .paper {
+      position: relative;
+      width: min(82%, 23rem);
+      min-height: 6.8rem;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(174deg, #fff3cf, #f0cdac 78%, #d7a38a);
+      color: var(--ink);
+      border-radius: .95rem 1.2rem 1rem .8rem;
+      box-shadow: inset 0 .3rem .65rem #fff8, 0 1.5rem 2rem #08051288;
+      transform: rotate(-4deg);
+    }
+    .paper > span { font: italic 1.23rem Georgia, serif; transform: translateX(-1.65rem); }
+    .cord {
+      position: absolute;
+      width: 47%;
+      height: .25rem;
+      right: -30%;
+      top: 57%;
+      background: var(--thread);
+      border-radius: 100%;
+      box-shadow: 0 0 .85rem #ff4975;
+      transform-origin: left center;
+      transform: rotate(25deg) scaleX(var(--stretch, 1));
+      pointer-events: none;
+    }
+    .pull {
+      position: absolute;
+      left: 56%;
+      top: 50%;
+      width: 5.1rem;
+      height: 4.6rem;
+      transform: translate(-50%, -50%) translateX(var(--pull, 0px));
+      border: 0;
+      padding: 0;
+      border-radius: .8rem;
+      background: transparent;
+      cursor: grab;
+      touch-action: none;
+    }
+    .pull:active { cursor: grabbing; }
+    .bow { display: block; position: relative; height: 100%; filter: drop-shadow(0 0 .4rem #ff497599); }
+    .bow::before, .bow::after {
+      position: absolute;
+      top: 26%;
+      width: 45%;
+      height: 38%;
+      content: "";
+      border: .25rem solid var(--thread);
+    }
+    .bow::before { left: 3%; border-radius: 60% 55% 20% 65%; transform: rotate(22deg); }
+    .bow::after { right: 3%; border-radius: 55% 60% 65% 20%; transform: rotate(-22deg); }
+    .knot {
+      position: absolute;
+      left: 50%;
+      top: 51%;
+      width: .7rem;
+      height: .7rem;
+      border-radius: 50%;
+      background: #ff7397;
+      transform: translate(-50%, -50%);
+    }
+    button { font: inherit; }
+    .action {
+      min-height: 3rem;
+      padding: .65rem 1.3rem;
+      border: 1px solid #ff8aa780;
+      border-radius: 100vw;
+      background: #a82953;
+      color: white;
+      cursor: pointer;
+    }
+    .action:hover { background: #932044; }
+    :focus-visible { outline: 3px solid #fbb76f; outline-offset: 5px; }
+    .letter {
+      margin-top: 2rem;
+      overflow: hidden;
+      padding: clamp(1.3rem, 5vw, 2.8rem);
+      background: #fff0dc;
+      color: var(--ink);
+      border-radius: .5rem 1.8rem;
+      border: 1px solid #ffe9d1;
+      box-shadow: 0 1rem 5rem #08051270;
+      animation: unfold .55s ease-out both;
+    }
+    .letter h2 { color: #8c2848; font-size: clamp(2.1rem, 8vw, 3.2rem); margin: .35rem 0 1.2rem; }
+    .letter p { line-height: 1.7; }
+    .letter .day { color: #8c2848; }
+    .letter blockquote { margin: 0 0 1.2rem; font-style: italic; line-height: 1.45; font-size: 1.3rem; }
+    .memory { text-align: center; margin: 1.5rem auto; max-width: 20rem; }
+    .memory img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 22rem;
+      object-fit: cover;
+      border: .5rem solid #fffdf8;
+      border-bottom-width: 1.5rem;
+      box-shadow: 0 .35rem 1.15rem #42273f2e;
+      transform: rotate(-2deg);
+    }
+    .signature { font: italic 1.15rem/1.6 Georgia, serif; margin: 1.15rem 0 1.5rem; }
+    @keyframes unfold { from { opacity: 0; transform: translateY(1rem) scale(.97); } }
+    @media (prefers-reduced-motion: reduce) { .letter { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="home" href="./index.html">← Volver a la casita</a>
+    <section class="scene" id="scene" aria-labelledby="title">
+      <p class="day">21 de diciembre</p>
+      <h1 id="title" tabindex="-1">Nuestro hilo rojo</h1>
+      <p class="intro" id="instruction">María, jala suavemente el lazo para abrir lo que guardé para ti.</p>
+      <div class="stage">
+        <div class="paper">
+          <span>Para María</span>
+          <div class="cord" aria-hidden="true"></div>
+          <button class="pull" type="button" id="pull" aria-label="Desatar el lazo" aria-describedby="instruction">
+            <span class="bow" aria-hidden="true"><i class="knot"></i></span>
+          </button>
+        </div>
+      </div>
+      <button class="action" type="button" id="open">Abrir la carta</button>
+    </section>
+    <section class="letter" id="letter" aria-labelledby="letter-title" hidden>
+      <p class="day">21 de diciembre</p>
+      <h2 id="letter-title" tabindex="-1">María, te volvería a elegir</h2>
+      <blockquote>Ojalá pudiera congelar cada instante feliz que paso a tu lado y quedarme contigo por siempre.</blockquote>
+      <figure class="memory" id="memory" hidden>
+        <img id="memory-photo" alt="Una foto de nosotros dos">
+      </figure>
+      <p>Hay momentos chiquitos contigo que quisiera guardar enteritos. Una mirada, una risa que nos agarra de sorpresa o esas ganas de quedarme un ratito más cuando ya toca despedirnos.</p>
+      <p>Si pudiera volver al día en que nos conocimos, me acercaría a ti otra vez. Y volvería a elegir todos esos momentos contigo, hasta los que en ese entonces parecían cualquier cosa.</p>
+      <p class="signature">Te amo,<br>Diego</p>
+      <button class="action" type="button" id="reset">Volver a atar el lazo</button>
+    </section>
+  </main>
+  <script>
+    const scene = document.getElementById('scene');
+    const letter = document.getElementById('letter');
+    const pull = document.getElementById('pull');
+    const photo = document.getElementById('memory-photo');
+    let drag = null;
+
+    photo.addEventListener('load', () => {
+      document.getElementById('memory').hidden = false;
+    });
+    photo.src = './Dia21.jpg';
+
+    function resetPull() {
+      drag = null;
+      scene.style.removeProperty('--pull');
+      scene.style.removeProperty('--stretch');
+    }
+
+    function openLetter() {
+      if (!letter.hidden) return;
+      resetPull();
+      scene.hidden = true;
+      letter.hidden = false;
+      document.getElementById('letter-title').focus();
+    }
+
+    pull.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      drag = { id: event.pointerId, x: event.clientX };
+      pull.setPointerCapture(event.pointerId);
+    });
+
+    pull.addEventListener('pointermove', (event) => {
+      if (drag?.id !== event.pointerId) return;
+      const distance = event.clientX - drag.x;
+      const offset = Math.max(-72, Math.min(72, distance));
+      scene.style.setProperty('--pull', offset + 'px');
+      scene.style.setProperty('--stretch', 1 + Math.abs(offset) / 95);
+      if (Math.abs(distance) >= 60) openLetter();
+    });
+
+    pull.addEventListener('pointerup', resetPull);
+    pull.addEventListener('pointercancel', resetPull);
+    pull.addEventListener('lostpointercapture', resetPull);
+    pull.addEventListener('click', openLetter);
+    document.getElementById('open').addEventListener('click', openLetter);
+    document.getElementById('reset').addEventListener('click', () => {
+      letter.hidden = true;
+      scene.hidden = false;
+      document.getElementById('title').focus();
+    });
+  </script>
+</body>
+</html>
