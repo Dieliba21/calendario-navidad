@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202b46">
+  <title>Día 22 · Siempre te elegiría</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: #fff4e9;
+      background: radial-gradient(ellipse at 50% 32%, #465573, #27324e 56%, #181f34 100%);
+    }
+    [hidden] { display: none !important; }
+    a { color: #ffdfdf; text-underline-offset: .22em; }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #ffd998; outline-offset: 4px; }
+    .back { position: absolute; top: .8rem; left: clamp(.9rem, 4vw, 3rem); padding: .65rem .2rem; font-size: .86rem; }
+    main { padding: clamp(3.8rem, 10vh, 6.2rem) .75rem 2rem; text-align: center; }
+    header .hearts { color: #ff93a6; font-size: 1rem; letter-spacing: .35em; margin: 0; }
+    h1 { margin: .45rem 0 .35rem; font: 400 clamp(1.85rem, 5vw, 3.1rem)/1.07 Georgia, serif; }
+    .count, .hint { margin: 0; color: #e6ddeb; font-size: .8rem; }
+    .original { margin: 1.35rem auto 0; }
+    .original iframe {
+      display: block;
+      width: min(100%, 315px, 51svh);
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      border: 0;
+      border-radius: .85rem;
+      background: #12192b;
+      box-shadow: 0 .9rem 2.7rem #11152a65;
+    }
+    .original-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem 1rem; font-size: .85rem; }
+    .original-links a { padding: .4rem .15rem; }
+    .reading { scroll-margin-top: 1.5rem; margin-top: 3rem; }
+    .reading-title { margin: 0 0 .35rem; font: 400 clamp(1.55rem, 4vw, 2.2rem)/1.12 Georgia, serif; }
+    .stage {
+      --page-width: min(62vw, 448px, 66svh);
+      --step: clamp(10px, 1.7vw, 21px);
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      width: min(100%, 760px);
+      height: clamp(245px, min(43vw, 59svh), 435px);
+      margin: .55rem auto .2rem;
+      perspective: 1150px;
+      touch-action: pan-y;
+    }
+    .stage::before {
+      content: "";
+      position: absolute;
+      bottom: 9%;
+      width: 66%;
+      height: 13%;
+      border-radius: 50%;
+      background: #0b102d95;
+      filter: blur(22px);
+      z-index: -1;
+    }
+    .sheet {
+      --zoom: 1;
+      position: absolute;
+      width: var(--page-width);
+      aspect-ratio: 1.28;
+      border-radius: 9px 12px 12px 8px;
+      overflow: hidden;
+      background: #fff3dd;
+      color: #352a38;
+      border: 1px solid #fff7;
+      box-shadow: 0 1px 1px #0005, 0 5px 11px #111a3c39;
+      transform: translateX(calc(var(--offset) * var(--step))) rotateY(var(--angle)) scale(calc(var(--size) * var(--zoom)));
+      transition: transform .38s cubic-bezier(.2,.65,.3,1), filter .3s;
+      filter: brightness(.88);
+      cursor: pointer;
+    }
+    .sheet::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #0000 47%, #2a284018 49.7%, #fff3 50.3%, #0000 53%);
+      box-shadow: inset 0 0 1.2rem #271b3720;
+    }
+    .sheet[aria-current="page"] { filter: none; cursor: default; box-shadow: 0 16px 31px #11172d72; }
+    .sheet canvas { display: block; width: 100%; height: 100%; }
+    .caption {
+      position: absolute;
+      top: 9%;
+      left: 7%;
+      right: 7%;
+      margin: 0;
+      font: 600 clamp(.85rem, 3.25vw, 1.8rem)/1.08 Georgia, serif;
+      text-wrap: balance;
+    }
+    .caption small { display: block; margin-top: .4em; font: 500 .65em/1.18 system-ui, sans-serif; }
+    .sheet.night .caption { color: #fff2b4; text-shadow: 0 2px 6px #151d47; }
+    .sheet.rain .caption { color: #292c39; }
+    .sheet.letter .caption { top: 26%; left: 12%; right: 12%; color: #673d4e; font-style: italic; }
+    .sheet.finale .caption { color: #713b43; }
+    .turning {
+      z-index: 100;
+      pointer-events: none;
+      transform-origin: center center;
+      transition: none;
+      filter: none;
+      backface-visibility: hidden;
+    }
+    nav { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .45rem; }
+    .control {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding: .3rem .7rem;
+      background: #fff2e3;
+      border: 1px solid #fff8;
+      border-radius: 3rem;
+      color: #3a3650;
+      box-shadow: 0 3px 8px #10182d45;
+      line-height: 1;
+    }
+    .control:hover { background: #ffdbdf; }
+    .control[aria-disabled="true"], .control:disabled { opacity: .48; cursor: default; }
+    .position { min-width: 4rem; padding: 0 .15rem; font-size: .84rem; font-variant-numeric: tabular-nums; }
+    .zoom-controls { display: flex; gap: .3rem; margin-left: .4rem; }
+    .zoom-controls .control { font-size: 1.1rem; }
+    .hint { margin-top: .95rem; }
+    @media (max-width: 470px) {
+      .stage { --page-width: min(77vw, 360px); --step: clamp(6px, 2vw, 10px); }
+      .caption { font-size: clamp(.85rem, 4.1vw, 1.24rem); }
+      main { overflow: hidden; }
+    }
+    @media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="back" href="./index.html">← Volver a la casita</a>
+  <main>
+    <header>
+      <p class="hearts" aria-hidden="true">♥ ♥ ♥</p>
+      <h1>Siempre te elegiría</h1>
+      <p class="count">Para María · 22 de diciembre</p>
+    </header>
+    <section class="original" aria-label="Video original con música">
+      <iframe
+        src="https://www.tiktok.com/player/v1/7580939192377593108?autoplay=0&amp;controls=1&amp;volume_control=1&amp;music_info=1&amp;rel=0"
+        title="Librito original con música · @itzelhernande50"
+        allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="original-links">
+        <a href="https://www.tiktok.com/@itzelhernande50/video/7580939192377593108" target="_blank" rel="noopener noreferrer">Ver en TikTok ↗</a>
+        <a href="#librito">Hojear el librito de María ↓</a>
+      </p>
+    </section>
+    <section class="reading" id="librito" aria-labelledby="reading-title">
+      <h2 id="reading-title" class="reading-title">Tu librito, María</h2>
+      <p class="count">10 páginas para hojear</p>
+    <div class="stage" id="book" role="region" aria-label="Librito ilustrado"></div>
+    <nav aria-label="Controles del librito">
+      <button class="control" id="previous" aria-label="Página anterior" type="button">←</button>
+      <output class="position" id="position" aria-live="polite"></output>
+      <button class="control" id="next" aria-label="Página siguiente" type="button">→</button>
+      <span class="zoom-controls">
+        <button class="control" id="smaller" aria-label="Alejar el libro" type="button">−</button>
+        <button class="control" id="larger" aria-label="Acercar el libro" type="button">+</button>
+      </span>
+    </nav>
+    <p class="hint">Desliza, toca las hojas de los lados o usa las flechas.</p>
+    </section>
+  </main>
+  <script>
+    const pages = [
+      { title: 'Hay cosas que guardo para ti', note: 'De Diego, para María', sky: '#fff4de', ground: '#efd9b8', scene: 'gift' },
+      { title: 'Un poquito de sol', sky: '#fde39b', ground: '#ecca63', scene: 'sun' },
+      { title: 'Para los días grises', sky: '#d4d6d9', ground: '#9297a2', scene: 'rain' },
+      { title: 'Tu voz cambia el día', sky: '#b5e0df', ground: '#9ab78f', scene: 'voice' },
+      { title: 'Hasta el cielo se ve distinto', sky: '#202e68', ground: '#294c83', scene: 'night' },
+      { title: 'Si volviera al principio,\nte volvería a elegir.', note: 'Las veces que hiciera falta.', sky: '#fff0d7', ground: '#ffe9cb', scene: 'letter' },
+      { title: 'Me gusta cómo se siente estar contigo', sky: '#fff2e9', ground: '#f3cfcc', scene: 'flowers' },
+      { title: 'Y esos abrazos que duran un ratito más', sky: '#edabc0', ground: '#d8799e', scene: 'clouds' },
+      { title: 'Quiero seguir sumando recuerdos', sky: '#c0d58a', ground: '#789b61', scene: 'meadow' },
+      { title: 'Te elijo, María', note: 'Con todo mi amor, Diego · 22 de diciembre', sky: '#fff0d5', ground: '#eec39a', scene: 'finale' },
+    ];
+    const book = document.getElementById('book');
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const position = document.getElementById('position');
+    const smaller = document.getElementById('smaller');
+    const larger = document.getElementById('larger');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let zoom = 1;
+    let turning = null;
+    let touchStart = null;
+
+    function ellipse(ctx, x, y, width, height, color, outline = null, angle = 0) {
+      ctx.beginPath();
+      ctx.ellipse(x, y, width, height, angle, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+      if (outline) {
+        ctx.strokeStyle = outline;
+        ctx.stroke();
+      }
+    }
+
+    function line(ctx, color, width, points) {
+      ctx.beginPath();
+      ctx.moveTo(...points[0]);
+      for (const point of points.slice(1)) ctx.lineTo(...point);
+      ctx.lineWidth = width;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+
+    function hill(ctx, y, color) {
+      ctx.beginPath();
+      ctx.moveTo(0, y + 25);
+      ctx.bezierCurveTo(120, y - 130, 250, y + 100, 390, y - 10);
+      ctx.quadraticCurveTo(505, y - 90, 660, y + 27);
+      ctx.lineTo(660, 520);
+      ctx.lineTo(0, 520);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    function heart(ctx, x, y, size, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(size / 40, size / 40);
+      ctx.beginPath();
+      ctx.moveTo(0, 17);
+      ctx.bezierCurveTo(-48, -13, -20, -34, 0, -17);
+      ctx.bezierCurveTo(20, -34, 48, -13, 0, 17);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function cloud(ctx, x, y, size, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(size, size);
+      ellipse(ctx, -28, 0, 29, 16, color);
+      ellipse(ctx, 0, -10, 37, 23, color);
+      ellipse(ctx, 34, 0, 34, 16, color);
+      ctx.restore();
+    }
+
+    function rabbit(ctx, x, y, size, fur, scarf, direction = 1) {
+      const ink = '#513849';
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(size * direction, size);
+      ctx.lineWidth = 3.1;
+      ellipse(ctx, 0, 5, 70, 14, '#49334c22');
+      ellipse(ctx, -41, -29, 17, 19, fur, ink);
+      ellipse(ctx, -5, -51, 46, 51, fur, ink, -.2);
+      ellipse(ctx, 25, -15, 29, 14, fur, ink, -.12);
+      ellipse(ctx, 4, -167, 14, 43, fur, ink, -.36);
+      ellipse(ctx, 32, -173, 15, 44, fur, ink, .16);
+      ellipse(ctx, 33, -180, 7, 29, '#e99eab', null, .17);
+      ellipse(ctx, 6, -173, 6, 27, '#e99eab', null, -.36);
+      ellipse(ctx, 17, -112, 53, 41, fur, ink, .05);
+      ellipse(ctx, 54, -104, 17, 12, fur);
+      ellipse(ctx, 65, -110, 5, 4, ink);
+      ellipse(ctx, 38, -117, 3.8, 5.3, ink);
+      ellipse(ctx, 44, -101, 9, 5, '#e796a6');
+      line(ctx, ink, 2, [[58,-98],[62,-96],[66,-100]]);
+      line(ctx, scarf, 13, [[-24,-81],[-5,-73],[29,-74]]);
+      line(ctx, scarf, 14, [[-12,-74],[-22,-52],[-37,-42]]);
+      ctx.restore();
+    }
+
+    function flower(ctx, x, y, size, color) {
+      line(ctx, '#577350', 3, [[x, y + size * 2.5], [x - 3, y]]);
+      for (let petal = 0; petal < 5; petal++) {
+        const angle = petal * Math.PI * 2 / 5;
+        ellipse(ctx, x + size * .58 * Math.cos(angle), y + size * .58 * Math.sin(angle), size * .45, size * .4, color, null, angle);
+      }
+      ellipse(ctx, x, y, size * .35, size * .35, '#f7c86a');
+    }
+
+    function radiantSun(ctx, x, y, radius, color) {
+      for (let ray = 0; ray < 14; ray++) {
+        const angle = ray * Math.PI / 7;
+        const at = r => [x + r * Math.cos(angle), y + r * Math.sin(angle)];
+        line(ctx, color, 4, [at(radius + 13), at(radius + 27)]);
+      }
+      ellipse(ctx, x, y, radius, radius, color);
+      ellipse(ctx, x - 6, y - 8, radius * .7, radius * .7, '#fff1ac77');
+    }
+
+    function paint(canvas, page, index) {
+      const ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      let seed = 925 + 329 * index;
+      const random = () => {
+        seed = (1664525 * seed + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const paper = ctx.createLinearGradient(0, 0, 660, 520);
+      paper.addColorStop(0, page.sky);
+      paper.addColorStop(1, page.ground);
+      ctx.fillStyle = paper;
+      ctx.fillRect(0, 0, 660, 520);
+      if (page.scene !== 'letter') hill(ctx, 405, '#fff3de50');
+      const cream = '#fff0d9';
+      const pink = '#b94a6e';
+      const biscuit = '#d29f82';
+      const rose = '#ef8ea4';
+
+      switch (page.scene) {
+        case 'gift':
+          for (let i = 0; i < 9; i++) heart(ctx, 45 + i * 72, 215 + random() * 150, 10 + random() * 12, '#d77d914f');
+          rabbit(ctx, 255, 469, 1.16, cream, pink);
+          rabbit(ctx, 446, 459, .86, biscuit, '#849c71', -1);
+          ctx.fillStyle = '#b94a6e';
+          ctx.fillRect(318, 350, 77, 62);
+          ctx.fillStyle = '#f8cd8e';
+          ctx.fillRect(349, 347, 12, 68);
+          ctx.fillRect(316, 370, 81, 8);
+          heart(ctx, 354, 342, 23, '#eb9aa1');
+          break;
+        case 'sun':
+          radiantSun(ctx, 487, 237, 64, '#ecaa37');
+          cloud(ctx, 145, 262, .95, '#ffeeb5');
+          for (let i = 0; i < 12; i++) flower(ctx, 22 + i * 55, 459 + random() * 28, 7, '#fff1af');
+          rabbit(ctx, 263, 473, 1.23, cream, '#a86542');
+          break;
+        case 'rain':
+          cloud(ctx, 124, 219, 1.2, '#858d9c');
+          cloud(ctx, 497, 229, 1.24, '#858d9c');
+          for (let i = 0; i < 54; i++) {
+            const x = random() * 660;
+            const y = 156 + random() * 323;
+            line(ctx, '#5a60777a', 2, [[x,y],[x-8,y+16]]);
+          }
+          ellipse(ctx, 335, 466, 170, 25, '#6a718599');
+          rabbit(ctx, 305, 471, .91, '#ede6de', '#9d6c83');
+          rabbit(ctx, 413, 468, .78, '#d4b8aa', '#777c92', -1);
+          ctx.beginPath();
+          ctx.moveTo(209, 305);
+          ctx.quadraticCurveTo(328, 126, 456, 300);
+          ctx.quadraticCurveTo(327, 275, 209, 305);
+          ctx.fillStyle = '#a55c78';
+          ctx.fill();
+          line(ctx, '#775367', 4, [[333,291],[330,385],[345,394]]);
+          break;
+        case 'voice':
+          hill(ctx, 370, '#759e9277');
+          cloud(ctx, 485, 205, .85, '#fff7dccc');
+          cloud(ctx, 148, 239, .65, '#fff7dcbb');
+          rabbit(ctx, 250, 475, 1.12, cream, pink);
+          rabbit(ctx, 453, 470, .93, biscuit, '#718e6e', -1);
+          heart(ctx, 349, 240, 38, '#e68ba0');
+          for (const x of [306,398]) line(ctx, '#fff2d9', 4, [[x,236],[x-6,226],[x-12,222]]);
+          break;
+        case 'night':
+          ellipse(ctx, 500, 193, 49, 47, '#ffe8a1');
+          for (let i = 0; i < 62; i++) {
+            const x = random() * 660;
+            const y = 150 + random() * 235;
+            ellipse(ctx, x, y, 1 + random() * 3.4, 1 + random() * 2, i % 3 ? '#9cc9dbbb' : '#ffe8a1');
+          }
+          for (let i = 0; i < 12; i++) {
+            ctx.beginPath();
+            ctx.moveTo(-20, 235 + i * 14);
+            ctx.bezierCurveTo(132, 324 + i * 10, 286, 233 - i * 10, 425, 273 + i * 10);
+            ctx.bezierCurveTo(510, 307 + i * 10, 575, 342 - i * 10, 673, 245 + i * 9);
+            ctx.strokeStyle = i % 2 ? '#728fc244' : '#d9e4aa33';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+          hill(ctx, 448, '#354965');
+          rabbit(ctx, 253, 477, .95, cream, pink);
+          rabbit(ctx, 414, 479, .84, biscuit, '#819cb2', -1);
+          break;
+        case 'letter':
+          ctx.strokeStyle = '#b8728470';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(30, 28, 600, 464);
+          ctx.strokeRect(37, 35, 586, 450);
+          heart(ctx, 330, 96, 38, '#c36f83');
+          line(ctx, '#ba718374', 2, [[235,402],[425,402]]);
+          flower(ctx, 77, 429, 19, '#d68798');
+          flower(ctx, 583, 429, 19, '#d68798');
+          break;
+        case 'flowers':
+          rabbit(ctx, 215, 474, 1.24, cream, pink);
+          rabbit(ctx, 466, 471, 1.12, biscuit, '#728b64', -1);
+          for (let i = 0; i < 7; i++) flower(ctx, 300 + i * 11, 321 + random() * 39, 12, [rose,'#e55f81','#f4b9ba'][i % 3]);
+          heart(ctx, 341, 208, 31, '#db7492');
+          break;
+        case 'clouds':
+          for (let i = 0; i < 7; i++) cloud(ctx, i * 112 - 16, 181 + random() * 289, .57 + random() * .43, '#fff4dfba');
+          ellipse(ctx, 342, 463, 162, 25, '#fff4e7bc');
+          rabbit(ctx, 264, 458, 1.04, cream, pink);
+          rabbit(ctx, 409, 454, .93, biscuit, '#9b668a', -1);
+          heart(ctx, 333, 218, 52, '#fff1deb5');
+          break;
+        case 'meadow':
+          hill(ctx, 303, '#8eb772');
+          hill(ctx, 388, '#6b945a');
+          for (let i = 0; i < 31; i++) flower(ctx, random() * 660, 350 + random() * 160, 4 + random() * 6, i % 3 ? '#f6d88b' : '#f3a6ac');
+          rabbit(ctx, 266, 424, .93, cream, '#a24c67');
+          rabbit(ctx, 418, 477, .85, biscuit, '#597c60', -1);
+          heart(ctx, 337, 230, 34, '#ffe6a0');
+          break;
+        case 'finale':
+          for (let i = 0; i < 15; i++) heart(ctx, 32 + random() * 595, 220 + random() * 230, 8 + random() * 12, '#dd8f8a4f');
+          rabbit(ctx, 223, 476, 1.11, cream, pink);
+          rabbit(ctx, 456, 474, 1.01, biscuit, '#77906e', -1);
+          ctx.lineWidth = 3;
+          for (const x of [309,354]) {
+            ellipse(ctx, x + 27, 394, 12, 13, '#a65f5f');
+            ctx.fillStyle = '#ae595c';
+            ctx.fillRect(x, 376, 34, 39);
+            ellipse(ctx, x + 17, 376, 17, 6, '#fff1df');
+          }
+          heart(ctx, 345, 329, 34, '#c56578');
+          break;
+      }
+      for (let i = 0; i < 1700; i++) {
+        ctx.fillStyle = i % 3 === 0 ? '#fff9df25' : '#4538540d';
+        ctx.fillRect(random() * 660, random() * 520, random() * 2.3 + .5, random() * 1.8 + .5);
+      }
+    }
+
+    const sheets = pages.map((page, index) => {
+      const sheet = document.createElement('article');
+      sheet.className = 'sheet ' + page.scene;
+      const art = document.createElement('canvas');
+      art.width = 660;
+      art.height = 520;
+      art.setAttribute('aria-hidden', 'true');
+      const caption = document.createElement('h2');
+      caption.className = 'caption';
+      caption.textContent = page.title;
+      if (page.note) {
+        const note = document.createElement('small');
+        note.textContent = page.note;
+        caption.append(note);
+      }
+      sheet.append(art, caption);
+      sheet.addEventListener('click', () => {
+        if (index !== current) show(index);
+      });
+      book.append(sheet);
+      paint(art, page, index);
+      return sheet;
+    });
+
+    function render() {
+      for (const [index, sheet] of sheets.entries()) {
+        const offset = index - current;
+        const depth = Math.abs(offset);
+        sheet.style.setProperty('--offset', offset);
+        sheet.style.setProperty('--zoom', zoom);
+        sheet.style.setProperty('--size', 1 - Math.min(depth, 8) * .023);
+        sheet.style.setProperty('--angle', offset === 0 ? '0deg' : Math.sign(offset) * -17 + 'deg');
+        sheet.style.zIndex = pages.length - depth;
+        sheet.setAttribute('aria-hidden', String(depth !== 0));
+        if (depth === 0) sheet.setAttribute('aria-current', 'page');
+        else sheet.removeAttribute('aria-current');
+      }
+      previous.setAttribute('aria-disabled', String(current === 0));
+      next.textContent = current === pages.length - 1 ? '↻' : '→';
+      next.setAttribute('aria-label', current === pages.length - 1 ? 'Volver a la primera página' : 'Página siguiente');
+      position.textContent = String(current + 1) + ' / ' + pages.length;
+      position.setAttribute('aria-label', 'Página ' + (current + 1) + ' de ' + pages.length + '. ' + pages[current].title);
+      smaller.disabled = zoom <= .88;
+      larger.disabled = zoom >= 1.12;
+    }
+
+    function show(index) {
+      if (index < 0 || index >= pages.length || index === current) return;
+      turning?.cancel();
+      if (!reduceMotion.matches) {
+        const active = sheets[current];
+        const ghost = active.cloneNode(true);
+        ghost.classList.add('turning');
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.removeAttribute('aria-current');
+        ghost.style.zIndex = 100;
+        ghost.querySelector('canvas').getContext('2d').drawImage(active.querySelector('canvas'), 0, 0);
+        book.append(ghost);
+        const direction = index > current ? -1 : 1;
+        turning = ghost.animate([
+          { transform: 'scale(' + zoom + ') rotateY(0deg)', opacity: 1 },
+          { transform: 'translateX(' + direction * 37 + '%) rotateY(' + direction * 92 + 'deg) scale(' + zoom + ')', opacity: .75, offset: .78 },
+          { transform: 'translateX(' + direction * 40 + '%) rotateY(' + direction * 110 + 'deg) scale(' + zoom + ')', opacity: 0 },
+        ], { duration: 440, easing: 'ease-in-out' });
+        const removeGhost = () => ghost.remove();
+        turning.onfinish = removeGhost;
+        turning.oncancel = removeGhost;
+      }
+      current = index;
+      render();
+    }
+
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show((current + 1) % pages.length));
+    smaller.addEventListener('click', () => { zoom = Math.max(.88, zoom - .12); render(); });
+    larger.addEventListener('click', () => { zoom = Math.min(1.12, zoom + .12); render(); });
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    book.addEventListener('touchstart', event => {
+      const touch = event.touches[0];
+      touchStart = [touch.clientX, touch.clientY];
+    }, { passive: true });
+    book.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const touch = event.changedTouches[0];
+      const horizontal = touch.clientX - touchStart[0];
+      const vertical = touch.clientY - touchStart[1];
+      touchStart = null;
+      if (Math.abs(horizontal) > 42 && Math.abs(horizontal) > Math.abs(vertical) * 1.3) {
+        if (event.cancelable) event.preventDefault();
+        show(current + (horizontal < 0 ? 1 : -1));
+      }
+    });
+    book.addEventListener('touchcancel', () => { touchStart = null; });
+    render();
+  </script>
+</body>
+</html>
