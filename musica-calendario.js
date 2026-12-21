@@ -3,7 +3,7 @@
   if (!header) return;
 
   const player = document.createElement('div');
-  player.style.cssText = 'display:block;width:min(100%,25rem);z-index:5;margin:4px 0 16px';
+  player.style.cssText = 'display:block;width:min(100%,25rem);z-index:5;margin:12px auto 16px';
   const view = player.attachShadow({ mode: 'open' });
   view.innerHTML = `
     <style>
