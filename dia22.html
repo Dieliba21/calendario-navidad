@@ -23,21 +23,6 @@
     header .hearts { color: #ff93a6; font-size: 1rem; letter-spacing: .35em; margin: 0; }
     h1 { margin: .45rem 0 .35rem; font: 400 clamp(1.85rem, 5vw, 3.1rem)/1.07 Georgia, serif; }
     .count, .hint { margin: 0; color: #e6ddeb; font-size: .8rem; }
-    .original { margin: 1.35rem auto 0; }
-    .original iframe {
-      display: block;
-      width: min(100%, 315px, 51svh);
-      aspect-ratio: 9 / 16;
-      margin: 0 auto;
-      border: 0;
-      border-radius: .85rem;
-      background: #12192b;
-      box-shadow: 0 .9rem 2.7rem #11152a65;
-    }
-    .original-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem 1rem; font-size: .85rem; }
-    .original-links a { padding: .4rem .15rem; }
-    .reading { scroll-margin-top: 1.5rem; margin-top: 3rem; }
-    .reading-title { margin: 0 0 .35rem; font: 400 clamp(1.55rem, 4vw, 2.2rem)/1.12 Georgia, serif; }
     .stage {
       --page-width: min(62vw, 448px, 66svh);
       --step: clamp(10px, 1.7vw, 21px);
@@ -143,23 +128,8 @@
     <header>
       <p class="hearts" aria-hidden="true">♥ ♥ ♥</p>
       <h1>Siempre te elegiría</h1>
-      <p class="count">Para María · 22 de diciembre</p>
+      <p class="count">Un librito para María · 10 páginas</p>
     </header>
-    <section class="original" aria-label="Video original con música">
-      <iframe
-        src="https://www.tiktok.com/player/v1/7580939192377593108?autoplay=0&amp;controls=1&amp;volume_control=1&amp;music_info=1&amp;rel=0"
-        title="Librito original con música · @itzelhernande50"
-        allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <p class="original-links">
-        <a href="https://www.tiktok.com/@itzelhernande50/video/7580939192377593108" target="_blank" rel="noopener noreferrer">Ver en TikTok ↗</a>
-        <a href="#librito">Hojear el librito de María ↓</a>
-      </p>
-    </section>
-    <section class="reading" id="librito" aria-labelledby="reading-title">
-      <h2 id="reading-title" class="reading-title">Tu librito, María</h2>
-      <p class="count">10 páginas para hojear</p>
     <div class="stage" id="book" role="region" aria-label="Librito ilustrado"></div>
     <nav aria-label="Controles del librito">
       <button class="control" id="previous" aria-label="Página anterior" type="button">←</button>
@@ -171,7 +141,6 @@
       </span>
     </nav>
     <p class="hint">Desliza, toca las hojas de los lados o usa las flechas.</p>
-    </section>
   </main>
   <script>
     const pages = [
