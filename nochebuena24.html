@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Regalo de Nochebuena! 🎁💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      background-color: #ffd6e6;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55) 0%, transparent 25%),
+        radial-gradient(circle at 80% 30%, rgba(255, 182, 210, 0.65) 0%, transparent 30%),
+        radial-gradient(circle at 30% 80%, rgba(255, 195, 220, 0.6) 0%, transparent 28%),
+        radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.45) 0%, transparent 22%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Corazones y estrellitas flotando en el fondo */
+    .bg-deco {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 0;
+      user-select: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      color: #6b2d3b;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: #8f3d52;
+      margin-bottom: 28px;
+      font-weight: 600;
+    }
+
+    /* Cuadrícula de las 4 figuritas */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 640px) {
+      .gifts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .gift-card {
+      background: #ffebf2;
+      border: 3px solid #a8425f;
+      border-radius: 18px;
+      padding: 16px 10px 14px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(168, 66, 95, 0.18);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-8px) scale(1.04);
+      background: #ffffff;
+      box-shadow: 0 14px 26px rgba(168, 66, 95, 0.28);
+    }
+
+    .gift-card img {
+      width: 100%;
+      max-width: 130px;
+      height: 120px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .fallback-icon {
+      font-size: 3.4rem;
+      display: none;
+      line-height: 120px;
+    }
+
+    .gift-label {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #8f3d52;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #8f3d52;
+      border: 2px solid #a8425f;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(168, 66, 95, 0.15);
+    }
+
+    .back-btn:hover {
+      background: #a8425f;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decoración suave de fondo -->
+  <span class="bg-deco" style="top:6%; left:8%; font-size:2.4rem;">💗</span>
+  <span class="bg-deco" style="top:12%; right:10%; font-size:2rem;">✨</span>
+  <span class="bg-deco" style="bottom:10%; left:12%; font-size:2.2rem;">✨</span>
+  <span class="bg-deco" style="bottom:14%; right:8%; font-size:2.6rem;">💖</span>
+  <span class="bg-deco" style="top:45%; left:4%; font-size:1.8rem;">🤍</span>
+  <span class="bg-deco" style="top:48%; right:5%; font-size:1.8rem;">🤍</span>
+
+  <div class="container">
+    <h1>¡SORPRESA!</h1>
+    <p class="subtitle">Regalo de Nochebuena • Toca cualquier regalito 🎀</p>
+
+    <div class="gifts-grid">
+      <!-- REGALITO 1: CÁMARA -->
+      <a class="gift-card" href="regalo1.html" target="_blank">
+        <img src="cinn1.png" alt="Regalo 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="fallback-icon">📷</span>
+        <span class="gift-label">Regalo 1</span>
+      </a>
+
+      <!-- REGALITO 2: FLORES -->
+      <a class="gift-card" href="regalo2.html" target="_blank">
+        <img src="cinn2.png" alt="Regalo 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="fallback-icon">💐</span>
+        <span class="gift-label">Regalo 2</span>
+      </a>
+
+      <!-- REGALITO 3: CARTA -->
+      <a class="gift-card" href="regalo3.html" target="_blank">
+        <img src="cinn3.png" alt="Regalo 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="fallback-icon">💌</span>
+        <span class="gift-label">Regalo 3</span>
+      </a>
+
+      <!-- REGALITO 4: PASTEL -->
+      <a class="gift-card" href="regalo4.html" target="_blank">
+        <img src="cinn4.png" alt="Regalo 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="fallback-icon">🎂</span>
+        <span class="gift-label">Regalo 4</span>
+      </a>
+    </div>
+
+    <a class="back-btn" href="index.html">← Volver al calendario</a>
+  </div>
+
+</body>
+</html>
