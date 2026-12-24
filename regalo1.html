@@ -36,7 +36,6 @@
       position: relative;
     }
 
-    /* Frase superior derecha en cursiva */
     .top-quote {
       font-family: 'Sacramento', cursive;
       font-size: clamp(1.65rem, 3.8vw, 2.3rem);
@@ -47,7 +46,6 @@
       padding-right: 6px;
     }
 
-    /* Cuadrícula estilo collage como en la imagen */
     .collage-grid {
       display: grid;
       grid-template-columns: 150px 1.15fr 1fr 1.1fr 1fr;
@@ -75,7 +73,6 @@
       }
     }
 
-    /* Textos en cursiva */
     .script-note {
       font-family: 'Sacramento', cursive;
       color: #8f2344;
@@ -98,7 +95,6 @@
       padding: 8px 6px;
     }
 
-    /* Marcos de foto */
     .frame {
       position: relative;
       background: #ffffff;
@@ -115,7 +111,6 @@
       border-radius: 4px;
     }
 
-    /* Estilo Polaroid / oscura (como la foto grande de arriba) */
     .photo-tall {
       height: 250px;
       padding: 6px;
@@ -129,7 +124,6 @@
       background: #23181c;
     }
 
-    /* Estilo sello postal rosa */
     .stamp-pink {
       padding: 10px;
       background: #e87fa1;
@@ -138,7 +132,6 @@
       height: 145px;
     }
 
-    /* Estilo sello postal crema */
     .stamp-cream {
       padding: 10px;
       background: #fff3df;
@@ -147,7 +140,6 @@
       height: 155px;
     }
 
-    /* Fotos verticales de abajo */
     .photo-bottom {
       height: 210px;
       padding: 6px;
@@ -155,7 +147,6 @@
       border: 3px dashed #fff5f8;
     }
 
-    /* Sticker opcional (Cinnamoroll) en esquina de foto */
     .sticker {
       position: absolute;
       width: 78px;
@@ -168,7 +159,6 @@
     .sticker.br { bottom: -16px; right: -14px; }
     .sticker.bl { bottom: -16px; left: -14px; }
 
-    /* Botón de volver */
     .back-btn {
       margin-top: 22px;
       display: inline-block;
@@ -194,88 +184,68 @@
 <body>
 
   <div class="board">
-    <!-- ===================================================
-         1. FRASE SUPERIOR (ESCRIBE AQUÍ TU MENSAJE)
-         =================================================== -->
+    <!-- 1. FRASE SUPERIOR -->
     <div class="top-quote">
-      Escribe aquí tu frase superior...
+      Gracias por todo tu tiempo en este mes tan bonito
     </div>
 
     <div class="collage-grid">
 
-      <!-- ===================================================
-           2. TEXTO VERTICAL IZQUIERDO (ESCRIBE AQUÍ TU MENSAJE)
-           =================================================== -->
+      <!-- 2. TEXTO VERTICAL IZQUIERDO -->
       <div class="col-left-text">
-        Escribe aquí tu texto largo del lado izquierdo...
+        Marisita me tienes totalmente enamorado de ti, solo paso pensando en ti, en tu sonrisa, en tu hermosura, todo de ti es tan perfecto. TE AMOOOO
       </div>
 
-      <!-- ===================================================
-           3. FOTO 1 (GRANDE IZQUIERDA) + STICKER OPCIONAL
-           =================================================== -->
+      <!-- 3. FOTO 1 (GRANDE IZQUIERDA) + STICKER OPCIONAL -->
       <div class="frame photo-tall">
         <img class="frame-img" src="foto1.jpg" alt="Foto 1" />
-        <!-- Si quieres un sticker encima, súbelo como sticker1.png -->
         <img class="sticker br" src="sticker1.png" alt="" onerror="this.style.display='none';" />
       </div>
 
-      <!-- ===================================================
-           4. FOTO 2 (SELLO ROSA PEQUEÑO) + NOTA ABAJO
-           =================================================== -->
+      <!-- 4. FOTO 2 (SELLO ROSA PEQUEÑO) + NOTA ABAJO -->
       <div style="display:flex; flex-direction:column; gap:10px;">
         <div class="frame stamp-pink">
           <img class="frame-img" src="foto2.jpg" alt="Foto 2" />
         </div>
         <div class="script-note">
-          Escribe aquí tu frase corta...
+          Algunos de los mejores recuerdos del mes
         </div>
       </div>
 
-      <!-- ===================================================
-           5. FOTO 3 (GRANDE DERECHA) + STICKER OPCIONAL
-           =================================================== -->
+      <!-- 5. FOTO 3 (GRANDE DERECHA) + STICKER OPCIONAL -->
       <div class="frame photo-wide">
         <img class="frame-img" src="foto3.jpg" alt="Foto 3" />
-        <!-- Si quieres un sticker encima, súbelo como sticker2.png -->
         <img class="sticker br" src="sticker2.png" alt="" onerror="this.style.display='none';" />
       </div>
 
-      <!-- ===================================================
-           6. FOTO 4 (ABAJO IZQUIERDA)
-           =================================================== -->
+      <!-- 6. FOTO 4 (ABAJO IZQUIERDA) -->
       <div class="frame photo-bottom">
         <img class="frame-img" src="foto4.jpg" alt="Foto 4" />
       </div>
 
-      <!-- ===================================================
-           7. FOTO 5 (ABAJO CENTRO) + STICKER OPCIONAL
-           =================================================== -->
+      <!-- 7. FOTO 5 (ABAJO CENTRO) + STICKER OPCIONAL -->
       <div class="frame photo-bottom">
         <img class="frame-img" src="foto5.jpg" alt="Foto 5" />
         <img class="sticker br" src="sticker3.png" alt="" onerror="this.style.display='none';" />
       </div>
 
-      <!-- ===================================================
-           8. NOTA + FOTO 6 (ABAJO CENTRO-DERECHA)
-           =================================================== -->
+      <!-- 8. NOTA + FOTO 6 (ABAJO CENTRO-DERECHA) -->
       <div style="display:flex; flex-direction:column; gap:8px;">
         <div class="script-note">
-          Escribe aquí otra frase corta...
+          Lo mejor de esos recuerdos es que en todos estás tú
         </div>
         <div class="frame photo-bottom" style="height:150px;">
           <img class="frame-img" src="foto6.jpg" alt="Foto 6" />
         </div>
       </div>
 
-      <!-- ===================================================
-           9. FOTO 7 (SELLO CREMA DERECHA) + NOTA ABAJO
-           =================================================== -->
+      <!-- 9. FOTO 7 (SELLO CREMA DERECHA) + NOTA ABAJO -->
       <div style="display:flex; flex-direction:column; gap:10px;">
         <div class="frame stamp-cream">
           <img class="frame-img" src="foto7.jpg" alt="Foto 7" />
         </div>
         <div class="script-note">
-          Escribe aquí tu frase final...
+          Eres lo mejor de mi mes, Feliz Nochebuena
         </div>
       </div>
 
