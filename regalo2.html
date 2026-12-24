@@ -50,7 +50,6 @@
       text-shadow: 0 3px 0 rgba(255, 255, 255, 0.85);
     }
 
-    /* Disposición: 4 etiquetas izquierda | Ramo centro | 4 etiquetas derecha */
     .flowers-layout {
       display: grid;
       grid-template-columns: 1fr 270px 1fr;
@@ -88,7 +87,6 @@
       }
     }
 
-    /* Estilo de los cuadritos con sombra sólida como en tu captura */
     .word-tag {
       background: #ffffff;
       color: #5c2435;
@@ -110,7 +108,6 @@
       background: #fff0f5;
     }
 
-    /* Escalonado sutil como en el diseño original */
     .tags-col.left .word-tag:nth-child(2) { margin-right: 18px; }
     .tags-col.left .word-tag:nth-child(3) { margin-right: 4px; }
     .tags-col.left .word-tag:nth-child(4) { margin-right: -12px; }
@@ -123,7 +120,6 @@
       .tags-col .word-tag { margin: 0 !important; }
     }
 
-    /* Ramo central */
     .bouquet-box {
       display: flex;
       align-items: center;
@@ -135,6 +131,7 @@
       width: 100%;
       max-width: 260px;
       height: auto;
+      border-radius: 14px;
       filter: drop-shadow(0 12px 18px rgba(107, 36, 56, 0.2));
       animation: float 3.2s ease-in-out infinite;
     }
@@ -167,19 +164,16 @@
 </head>
 <body>
 
-  <!-- Decoración suave de fondo -->
   <span class="bg-deco" style="top:8%; left:7%; font-size:2.4rem;">💗</span>
   <span class="bg-deco" style="top:14%; right:9%; font-size:2rem;">✨</span>
   <span class="bg-deco" style="bottom:12%; left:10%; font-size:2.2rem;">✨</span>
   <span class="bg-deco" style="bottom:10%; right:7%; font-size:2.5rem;">💖</span>
 
   <div class="container">
-    <!-- TÍTULO (puedes cambiarlo si quieres) -->
     <h1>¡Flores para ti!</h1>
 
     <div class="flowers-layout">
 
-      <!-- 4 PALABRAS DE LA IZQUIERDA (edítalas a tu gusto) -->
       <div class="tags-col left">
         <div class="word-tag">LINDA</div>
         <div class="word-tag">DIVERTIDA</div>
@@ -187,55 +181,10 @@
         <div class="word-tag">TIERNA</div>
       </div>
 
-      <!-- RAMO DE ROSAS (si subes tu propia foto como ramo.png o ramo.jpeg se muestra; si no, sale este ramo SVG) -->
       <div class="bouquet-box">
-        <img class="bouquet-img" src="ramo.jpeg" alt="Ramo de flores" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <svg class="bouquet-img" style="display:none;" viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
-          <!-- Tallos -->
-          <path d="M130 165 L85 268 M130 165 L108 272 M130 165 L130 274 M130 165 L152 272 M130 165 L175 268 M130 165 L98 260 M130 165 L162 260" stroke="#4d7c46" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- Lazo -->
-          <path d="M108 192 Q130 205 152 192" stroke="#c89d7c" stroke-width="9" fill="none" stroke-linecap="round"/>
-          <!-- Hojas -->
-          <ellipse cx="75" cy="145" rx="22" ry="12" transform="rotate(-35 75 145)" fill="#5d9456"/>
-          <ellipse cx="185" cy="145" rx="22" ry="12" transform="rotate(35 185 145)" fill="#5d9456"/>
-          <ellipse cx="95" cy="160" rx="20" ry="10" transform="rotate(-20 95 160)" fill="#4d7c46"/>
-          <ellipse cx="165" cy="160" rx="20" ry="10" transform="rotate(20 165 160)" fill="#4d7c46"/>
-          <!-- Rosas rosadas -->
-          <g fill="#f497b6">
-            <circle cx="130" cy="70" r="24"/>
-            <circle cx="96" cy="88" r="22"/>
-            <circle cx="164" cy="88" r="22"/>
-            <circle cx="78" cy="122" r="20"/>
-            <circle cx="182" cy="122" r="20"/>
-            <circle cx="110" cy="120" r="24"/>
-            <circle cx="150" cy="120" r="24"/>
-            <circle cx="130" cy="100" r="25"/>
-            <circle cx="130" cy="144" r="22"/>
-          </g>
-          <g fill="#f9b8cf">
-            <circle cx="130" cy="70" r="14"/>
-            <circle cx="96" cy="88" r="13"/>
-            <circle cx="164" cy="88" r="13"/>
-            <circle cx="78" cy="122" r="11"/>
-            <circle cx="182" cy="122" r="11"/>
-            <circle cx="110" cy="120" r="14"/>
-            <circle cx="150" cy="120" r="14"/>
-            <circle cx="130" cy="100" r="15"/>
-            <circle cx="130" cy="144" r="12"/>
-          </g>
-          <g fill="#e6759c">
-            <circle cx="130" cy="70" r="6"/>
-            <circle cx="96" cy="88" r="5"/>
-            <circle cx="164" cy="88" r="5"/>
-            <circle cx="110" cy="120" r="6"/>
-            <circle cx="150" cy="120" r="6"/>
-            <circle cx="130" cy="100" r="7"/>
-            <circle cx="130" cy="144" r="5"/>
-          </g>
-        </svg>
+        <img class="bouquet-img" src="flores1.png" alt="Ramo de flores" />
       </div>
 
-      <!-- 4 PALABRAS DE LA DERECHA (edítalas a tu gusto) -->
       <div class="tags-col right">
         <div class="word-tag">ÚNICA</div>
         <div class="word-tag">HERMOSA</div>
