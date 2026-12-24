@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regalo 3: Una carta para ti 💌💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      background-color: #f9b8d0;
+      background-image:
+        radial-gradient(circle at 14% 18%, rgba(255, 255, 255, 0.55) 0%, transparent 18%),
+        radial-gradient(circle at 86% 24%, rgba(255, 230, 240, 0.65) 0%, transparent 24%),
+        radial-gradient(circle at 20% 82%, rgba(255, 214, 230, 0.6) 0%, transparent 22%),
+        radial-gradient(circle at 82% 80%, rgba(255, 255, 255, 0.5) 0%, transparent 20%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      color: rgba(255, 255, 255, 0.85);
+      user-select: none;
+      z-index: 0;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+
+    .letter-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 680px;
+      background: #f5ebe0;
+      border-radius: 6px;
+      padding: 44px 40px;
+      box-shadow:
+        0 18px 40px rgba(107, 36, 56, 0.22),
+        inset 0 0 60px rgba(210, 185, 165, 0.35);
+      border: 1px solid #e3d2c3;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      .letter-card {
+        padding: 30px 22px;
+      }
+    }
+
+    .letter-content {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.32rem, 3.1vw, 1.58rem);
+      line-height: 1.56;
+      color: #4a2e2b;
+      text-align: center;
+    }
+
+    .letter-content p {
+      margin-bottom: 20px;
+    }
+
+    .letter-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .back-btn {
+      position: relative;
+      z-index: 2;
+      margin-top: 24px;
+      display: inline-block;
+      background: #ffffff;
+      color: #8f2344;
+      border: 2px solid #e87fa1;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(143, 35, 68, 0.14);
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #8f2344;
+      color: #fff;
+      border-color: #8f2344;
+    }
+  </style>
+</head>
+<body>
+
+  <span class="sparkle" style="top:12%; left:8%; font-size:1.8rem;">✦</span>
+  <span class="sparkle" style="top:22%; right:10%; font-size:2.2rem; animation-delay:0.8s;">✧</span>
+  <span class="sparkle" style="bottom:18%; left:11%; font-size:2rem; animation-delay:1.4s;">✧</span>
+  <span class="sparkle" style="bottom:12%; right:9%; font-size:1.7rem; animation-delay:0.4s;">✦</span>
+  <span class="sparkle" style="top:52%; left:5%; font-size:1.4rem; animation-delay:1.1s;">✦</span>
+  <span class="sparkle" style="top:55%; right:6%; font-size:1.5rem; animation-delay:1.8s;">✦</span>
+
+  <div class="letter-card">
+    <div class="letter-content">
+      <p>
+        Eres aquello que me hace bien, que me encanta, me encanta tu dulce alma que me llena de sentimientos, tus ojazos que brillan de una manera tan increíble, esos ojos que me dominan y me hacen amarte más. Eres mi encanto y mi ilusión. Bendito Dios por tenerte en mi vida, enserio no tendría que ir al cielo porque estar contigo es como estar en cielo.
+      </p>
+      <p>
+        Tus besos me vuelven loco, me llenan de pasión y de locura, puedo hablar de mil cosas pero quiero hablar de como contigo es todo diferente, totalmente diferente. Quiero gritarle a todo el mundo lo mucho que te amo, lo mucho que haces feliz, lo mucho que quiero que lleguemos hasta viejitos. Puedo jurarte una vida entera de amo y te aseguro que nada te faltara.
+      </p>
+      <p>
+        No hay nada que me gusta más que estar contigo, cada minuto, cada hora, cada día aprendo más de ti y me encanta aprender de ti, siento que ya no puedo vivir sin ti, soy egoísta pero no te quiero para nadie más, solo para mí.
+      </p>
+      <p>
+        Marisita me encanta verte, me encanta reírme contigo, me encanta hablar de lo más mínimo contigo, cuando nos quedamos hasta tarde en llamada, cuando me cuentas tus días, cuando me hablas de cosas interesantes que no entiendo (TUS MANHWAS), también me encanta cuando me hablas lindo, me encanta hacerte detalles, se que no son suficientes pero espero que te guste. ❤️
+      </p>
+    </div>
+  </div>
+
+  <a class="back-btn" href="nochebuena24.html">← Volver a los 4 regalitos</a>
+
+</body>
+</html>
