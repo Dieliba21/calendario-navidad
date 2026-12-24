@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regalo 4: ¡Feliz primera Nochebuena juntos! 💐💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      /* Fondo rosa pastel con halo suave blanco/rosado como en tu imagen */
+      background:
+        radial-gradient(circle at 50% 45%, #ffffff 0%, #ffe6f0 28%, #ffcce0 58%, #f9b3ce 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      overflow-x: hidden;
+    }
+
+    .scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hint {
+      font-size: 0.92rem;
+      color: #a8425f;
+      font-weight: 700;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 6px 16px;
+      border-radius: 999px;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Contenedor del sobre */
+    .envelope-wrap {
+      position: relative;
+      width: 300px;
+      height: 290px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Parte trasera del sobre */
+    .env-back {
+      position: absolute;
+      bottom: 0;
+      width: 280px;
+      height: 180px;
+      background: #de939d;
+      border-radius: 4px;
+      z-index: 1;
+      box-shadow: 0 18px 36px rgba(158, 59, 86, 0.25);
+    }
+
+    /* Solapa triangular superior que se abre */
+    .env-flap {
+      position: absolute;
+      bottom: 178px;
+      width: 280px;
+      height: 112px;
+      background: #e59ea7;
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      transform-origin: bottom center;
+      transform: rotateX(180deg);
+      transition: transform 0.65s ease;
+      z-index: 4;
+    }
+
+    .envelope-wrap.open .env-flap {
+      transform: rotateX(0deg);
+      z-index: 1;
+    }
+
+    /* Papelito blanco con borde dentado (tipo sello/tarjeta) */
+    .note-paper {
+      position: absolute;
+      bottom: 35px;
+      width: 215px;
+      height: 205px;
+      background: #ffffff;
+      border: 4px dotted #e8b5c0;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(120, 45, 65, 0.16);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px 14px 10px;
+      text-align: center;
+      transform: translateY(30px);
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .envelope-wrap.open .note-paper {
+      transform: translateY(-76px);
+    }
+
+    .note-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.78rem;
+      line-height: 1.18;
+      color: #b8293d;
+      font-weight: 700;
+    }
+
+    /* Bolsillo frontal rosado del sobre */
+    .env-front {
+      position: absolute;
+      bottom: 0;
+      width: 280px;
+      height: 180px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Solapa izquierda y derecha en SVG para que quede idéntica a la imagen */
+    .env-front svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Ramo de rositas en el centro */
+    .bouquet {
+      position: absolute;
+      bottom: 12px;
+      z-index: 5;
+      width: 125px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(120, 45, 65, 0.18));
+      transition: transform 0.6s ease;
+    }
+
+    .envelope-wrap.open .bouquet {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .back-btn {
+      margin-top: 34px;
+      display: inline-block;
+      background: #ffffff;
+      color: #8f2344;
+      border: 2px solid #e87fa1;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(143, 35, 68, 0.14);
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #8f2344;
+      color: #fff;
+      border-color: #8f2344;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene">
+    <div class="hint" id="hint">Toca la cartita para abrirla 💌</div>
+
+    <div class="envelope-wrap" id="envelope" onclick="abrirCarta()">
+      <!-- Solapa superior trasera -->
+      <div class="env-flap"></div>
+
+      <!-- Fondo del sobre -->
+      <div class="env-back"></div>
+
+      <!-- Papelito con borde dentado -->
+      <div class="note-paper">
+        <div class="note-text">
+          ¡Feliz primera<br>
+          Nochebuena<br>
+          juntos! ❤️
+        </div>
+      </div>
+
+      <!-- Frente del sobre con corazoncitos como en la imagen -->
+      <div class="env-front">
+        <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+          <!-- Pliegue izquierdo -->
+          <polygon points="0,0 140,102 0,180" fill="#eba5ae" />
+          <!-- Pliegue derecho -->
+          <polygon points="280,0 140,102 280,180" fill="#e59ca5" />
+          <!-- Pliegue inferior -->
+          <polygon points="0,180 140,86 280,180" fill="#f0b0b8" />
+          <!-- Corazón delineado izquierdo -->
+          <path d="M36 96 C26 84 14 96 36 116 C58 96 46 84 36 96 Z" fill="none" stroke="#8a5a5f" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Corazón blanco derecho -->
+          <path d="M244 82 C236 72 226 82 244 98 C262 82 252 72 244 82 Z" fill="#fff7f9"/>
+          <!-- Corazón suave abajo izquierda -->
+          <path d="M98 164 C92 157 84 164 98 176 C112 164 104 157 98 164 Z" fill="#df9aa3"/>
+        </svg>
+      </div>
+
+      <!-- Ramo de rositas coral/salmón -->
+      <svg class="bouquet" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tallos -->
+        <path d="M70 85 L52 138 M70 85 L62 140 M70 85 L70 142 M70 85 L78 140 M70 85 L88 138" stroke="#4f8248" stroke-width="4" stroke-linecap="round"/>
+        <!-- Hojas verdes -->
+        <ellipse cx="42" cy="82" rx="14" ry="7" transform="rotate(-35 42 82)" fill="#6ea15f"/>
+        <ellipse cx="98" cy="82" rx="14" ry="7" transform="rotate(35 98 82)" fill="#6ea15f"/>
+        <ellipse cx="52" cy="96" rx="12" ry="6" transform="rotate(-20 52 96)" fill="#588c4a"/>
+        <ellipse cx="88" cy="96" rx="12" ry="6" transform="rotate(20 88 96)" fill="#588c4a"/>
+        <!-- Lazo rosado/rojo -->
+        <path d="M55 112 Q70 120 85 112" stroke="#d95d67" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="115" r="4.5" fill="#c24250"/>
+        <!-- Rositas coral/salmón -->
+        <g fill="#f29182">
+          <circle cx="70" cy="34" r="15"/>
+          <circle cx="46" cy="48" r="14"/>
+          <circle cx="94" cy="48" r="14"/>
+          <circle cx="38" cy="70" r="13"/>
+          <circle cx="102" cy="70" r="13"/>
+          <circle cx="58" cy="68" r="15"/>
+          <circle cx="82" cy="68" r="15"/>
+          <circle cx="70" cy="54" r="15"/>
+        </g>
+        <g fill="#ffb6a9">
+          <circle cx="70" cy="34" r="8"/>
+          <circle cx="46" cy="48" r="7.5"/>
+          <circle cx="94" cy="48" r="7.5"/>
+          <circle cx="38" cy="70" r="7"/>
+          <circle cx="102" cy="70" r="7"/>
+          <circle cx="58" cy="68" r="8"/>
+          <circle cx="82" cy="68" r="8"/>
+          <circle cx="70" cy="54" r="8"/>
+        </g>
+        <g fill="#d96557">
+          <circle cx="70" cy="34" r="3.5"/>
+          <circle cx="46" cy="48" r="3"/>
+          <circle cx="94" cy="48" r="3"/>
+          <circle cx="38" cy="70" r="3"/>
+          <circle cx="102" cy="70" r="3"/>
+          <circle cx="58" cy="68" r="3.5"/>
+          <circle cx="82" cy="68" r="3.5"/>
+          <circle cx="70" cy="54" r="3.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <a class="back-btn" href="nochebuena24.html">← Volver a los 4 regalitos</a>
+  </div>
+
+  <script>
+    function abrirCarta() {
+      const env = document.getElementById("envelope");
+      const hint = document.getElementById("hint");
+      env.classList.toggle("open");
+      if (env.classList.contains("open")) {
+        hint.style.opacity = "0";
+      } else {
+        hint.style.opacity = "1";
+      }
+    }
+  </script>
+</body>
+</html>
